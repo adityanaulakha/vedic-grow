@@ -1958,7 +1958,7 @@ html.motion-manual-off .reveal{opacity:1!important;transform:none!important}
 .stage-arrow{width:44px;height:44px;min-height:44px}
 .look-dot{height:44px}
 .subject img{object-fit:contain;object-position:center;background:var(--matte)}
-.look-product .thumb img,.pick-card .pick-photo img{object-position:center!important}
+
 @media(max-width:700px){
   /* taller copy ground: artwork stays contain + uncropped, anchored to
      the foot; slide grounds already match the artwork's top colour */
