@@ -293,6 +293,12 @@ function goLook(i,dir,initial,auto){
     setPanelText();
   }
   lookNote.textContent="";
+  if(animate){
+    var lp=document.getElementById("lookPanelInner");
+    lp.classList.remove("swap-in");void lp.offsetWidth;lp.classList.add("swap-in");
+    var li=document.getElementById("lookItems");
+    li.classList.remove("swap-in");void li.offsetWidth;li.classList.add("swap-in");
+  }
   /* auto-advance stays silent for screen readers; manual changes announce */
   document.getElementById("lookPanelInner")
     .setAttribute("aria-live",auto?"off":"polite");

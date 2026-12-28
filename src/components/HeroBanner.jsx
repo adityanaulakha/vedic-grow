@@ -14,7 +14,7 @@ export default function HeroBanner() {
       </picture>
       <div className="banner-copy">
         <p className="banner-eyebrow">VedicGrow · Based at Delhi</p>
-        <h1 className="banner-title">Bring <em>nature</em><br />home.</h1>
+        <h1 className="banner-title"><span className="line-mask"><span className="line-inner">Bring <em>nature</em></span></span><span className="line-mask"><span className="line-inner">home.</span></span></h1>
         <p className="banner-sub">Specimen plants and bonsai that turn everyday corners into living sculpture.</p>
         <div className="banner-cta-row">
           <a className="banner-cta" href="#looks" data-banner-look="0">Explore the looks <span aria-hidden="true">→</span></a>
@@ -30,7 +30,7 @@ export default function HeroBanner() {
       </picture>
       <div className="banner-copy">
         <p className="banner-eyebrow">Living Sculpture</p>
-        <p className="banner-title">Discover<br /><em>living sculpture.</em></p>
+        <p className="banner-title"><span className="line-mask"><span className="line-inner">Discover</span></span><span className="line-mask"><span className="line-inner"><em>living sculpture.</em></span></span></p>
         <p className="banner-sub">Topiary, bonsai and woven forms — see the curated looks, photographed as they are.</p>
         <div className="banner-cta-row">
           <a className="banner-cta" href="#looks" data-banner-look="1">Shop the look <span aria-hidden="true">→</span></a>
@@ -46,7 +46,7 @@ export default function HeroBanner() {
       </picture>
       <div className="banner-copy">
         <p className="banner-eyebrow">Gardens · Courtyards</p>
-        <p className="banner-title">Make room<br />for <em>greenery.</em></p>
+        <p className="banner-title"><span className="line-mask"><span className="line-inner">Make room</span></span><span className="line-mask"><span className="line-inner">for <em>greenery.</em></span></span></p>
         <p className="banner-sub">Statement greens for entrances, terraces and quiet corners.</p>
         <div className="banner-cta-row">
           <a className="banner-cta" href="#looks" data-banner-look="2">Browse collections <span aria-hidden="true">→</span></a>

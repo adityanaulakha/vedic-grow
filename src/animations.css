@@ -243,3 +243,167 @@ html.motion-fallback .soil-banner img,html.motion-fallback .subject .matte{
   .pick-body,.cat-body,.about-copy>*,.about-facts li,.soil-item,.faq-item{
     opacity:1!important;transform:none!important}
 }
+
+/* ===== hero + section 1 animation pass (2026-12-29) =====
+   Richer entrance for the banner hero and the Living Sculpture
+   lookbook. Transform/opacity/clip-path only; hidden start states
+   only under html.motion-on (set by inline script, skipped under
+   reduced motion), so JS-failure / reduced / manual-off / print
+   all show content immediately. One carousel animates at a time:
+   banner auto-advance (Motion.jsx, 6s) and lookbook auto-advance
+   (legacy.js, 8s) both pause offscreen/hover/focus/hidden. */
+
+/* --- hero: banner image slow scale settle on slide change --- */
+html.motion-on .banner-slide .banner-art img{
+  transform:scale(1.04);transform-origin:center;
+  transition:transform 1.25s cubic-bezier(.22,1,.36,1)}
+html.motion-on .banner-slide.on .banner-art img{transform:scale(1)}
+
+/* --- hero: eyebrow rule grows, copy stagger per slide --- */
+html.motion-on .banner-eyebrow::before{
+  transform:scaleX(0);transform-origin:left center;
+  transition:transform .7s cubic-bezier(.22,1,.36,1) .12s}
+html.motion-on .banner-slide.on .banner-eyebrow::before{transform:scaleX(1)}
+.banner-copy>*{transform:translateY(18px);
+  transition:opacity .65s cubic-bezier(.22,1,.36,1),
+             transform .65s cubic-bezier(.22,1,.36,1)}
+.banner-slide.on .banner-eyebrow{transition-delay:.06s}
+/* title itself does not translate — its lines mask-rise instead */
+.banner-slide .banner-title{opacity:1;transform:none;transition:none}
+.banner-slide.on .banner-sub{transition-delay:.46s}
+.banner-slide.on .banner-cta-row{transition-delay:.58s}
+.banner-slide.on .banner-note{transition-delay:.68s}
+.banner-cta{transition:background .25s ease,color .25s ease,transform .25s ease}
+.banner-cta:hover{transform:translateY(-2px)}
+
+/* headline lines mask-rise, staggered */
+.line-mask{display:block;overflow:hidden;
+  padding-bottom:.09em;margin-bottom:-.09em}
+.line-inner{display:block}
+html.motion-on .banner-slide .line-inner{
+  transform:translateY(112%);opacity:0;
+  transition:transform .85s cubic-bezier(.22,1,.36,1),
+             opacity .5s ease}
+html.motion-on .banner-slide.on .line-inner{transform:none;opacity:1}
+html.motion-on .banner-slide.on .line-mask:nth-child(1) .line-inner{
+  transition-delay:.16s}
+html.motion-on .banner-slide.on .line-mask:nth-child(2) .line-inner{
+  transition-delay:.29s}
+
+/* controls fade in once on load */
+@keyframes heroCtlIn{from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:none}}
+html.motion-on .banner-arrow,html.motion-on .banner-dots{
+  animation:heroCtlIn .7s cubic-bezier(.22,1,.36,1) .75s both}
+html.motion-on .banner-dots{animation-delay:.85s}
+
+/* --- hero dots: progress fill over the 6s auto-advance --- */
+.banner-dot i{position:relative;overflow:hidden}
+.banner-dot i::after{content:"";position:absolute;inset:0;
+  background:var(--terra);border-radius:inherit;
+  transform:scaleX(0);transform-origin:left center}
+html.motion-on .banner-dot.on i{opacity:.45}
+html.motion-on .banner-dot.on i::after{
+  animation:dotProgress 6s linear both}
+@keyframes dotProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.banner-hero:hover .banner-dot.on i::after,
+.banner-hero:focus-within .banner-dot.on i::after{
+  animation-play-state:paused}
+
+/* --- section 1 stage entrance: centre wipe, sides slide/fade --- */
+html.motion-on .look-stage-wrap .subject .matte{
+  transition:clip-path .9s cubic-bezier(.22,1,.36,1),
+             transform .9s cubic-bezier(.22,1,.36,1),
+             opacity .7s ease}
+html.motion-on .look-stage-wrap:not(.in) .subject.pos-active .matte{
+  transform:translateY(26px);opacity:0}
+html.motion-on .look-stage-wrap:not(.in) .subject.pos-prev .matte{
+  transform:translateX(-22px);opacity:0}
+html.motion-on .look-stage-wrap:not(.in) .subject.pos-next .matte{
+  transform:translateX(22px);opacity:0}
+html.motion-on .look-stage-wrap.in .subject .matte{
+  transform:none;opacity:1}
+html.motion-on .look-stage-wrap .stage-controls,
+html.motion-on .look-stage-wrap .stage-caption{
+  opacity:0;transform:translateY(12px);
+  transition:opacity .6s ease .5s,
+             transform .6s cubic-bezier(.22,1,.36,1) .5s}
+html.motion-on .look-stage-wrap.in .stage-controls,
+html.motion-on .look-stage-wrap.in .stage-caption{
+  opacity:1;transform:none}
+html.motion-on .look-stage-wrap .stage-caption{transition-delay:.62s}
+
+/* --- section 1 panel entrance stagger --- */
+html.motion-on .look-panel>*{opacity:0;transform:translateY(16px);
+  transition:opacity .65s ease,
+             transform .65s cubic-bezier(.22,1,.36,1)}
+html.motion-on .look-panel.in>*{opacity:1;transform:none}
+html.motion-on .look-panel.in>*:nth-child(1){transition-delay:.05s}
+html.motion-on .look-panel.in>*:nth-child(2){transition-delay:.16s}
+html.motion-on .look-panel.in>*:nth-child(3){transition-delay:.27s}
+html.motion-on .look-panel.in>*:nth-child(4){transition-delay:.38s}
+html.motion-on .look-panel.in>*:nth-child(5){transition-delay:.46s}
+
+/* --- look change: panel copy + card copy coordinated swap ---
+   (class retriggered in legacy.js goLook; thumbs crossfade with
+   --slot-delay stagger, frames travel via .subject transition) */
+@keyframes lookNameIn{from{transform:translateY(65%);opacity:0}
+  to{transform:none;opacity:1}}
+@keyframes lookFadeRise{from{transform:translateY(10px);opacity:0}
+  to{transform:none;opacity:1}}
+html.motion-on #lookPanelInner.swap-in #lookName{
+  animation:lookNameIn .6s cubic-bezier(.22,1,.36,1) both}
+html.motion-on #lookPanelInner.swap-in .look-no{
+  animation:lookFadeRise .5s ease both}
+html.motion-on #lookPanelInner.swap-in .look-sub{
+  animation:lookFadeRise .55s cubic-bezier(.22,1,.36,1) .09s both}
+html.motion-on #lookItems.swap-in .look-product h3,
+html.motion-on #lookItems.swap-in .look-product .p-meta{
+  animation:lookFadeRise .55s cubic-bezier(.22,1,.36,1) both;
+  animation-delay:calc(var(--slot-delay,0ms) + 90ms)}
+.look-product .thumb img{
+  transition:opacity .55s ease;transition-delay:var(--slot-delay,0ms)}
+
+/* --- look dots: progress fill over the 8s auto-advance --- */
+.look-dot i{position:relative;overflow:hidden}
+.look-dot i::after{content:"";position:absolute;inset:0;
+  background:var(--terra);border-radius:inherit;
+  transform:scaleX(0);transform-origin:left center}
+html.motion-on .look-dot.on i::after{
+  animation:dotProgress 8s linear both}
+#looks:hover .look-dot.on i::after,
+#looks:focus-within .look-dot.on i::after{
+  animation-play-state:paused}
+.look-counter{transition:opacity .3s ease}
+
+/* --- safety: reduced / manual-off / JS-failure / print = visible --- */
+@media(prefers-reduced-motion:reduce){
+  .banner-slide .banner-art img,.banner-slide .line-inner,
+  .banner-eyebrow::before,.look-panel>*,.stage-controls,
+  .stage-caption,.subject .matte{
+    transform:none!important;opacity:1!important;clip-path:none!important;
+    transition-duration:.01ms!important;transition-delay:0ms!important;
+    animation:none!important}
+  .banner-arrow,.banner-dots,.banner-dot i::after,.look-dot i::after{
+    animation:none!important}
+}
+html.motion-manual-off .banner-art img,
+html.motion-manual-off .line-inner,
+html.motion-manual-off .banner-eyebrow::before,
+html.motion-manual-off .look-panel>*,
+html.motion-manual-off .stage-controls,
+html.motion-manual-off .stage-caption,
+html.motion-manual-off .subject .matte{
+  transform:none!important;opacity:1!important;clip-path:none!important;
+  animation:none!important}
+html.motion-manual-off .banner-arrow,html.motion-manual-off .banner-dots,
+html.motion-manual-off .banner-dot i::after,
+html.motion-manual-off .look-dot i::after{animation:none!important}
+html.motion-fallback .line-inner,html.motion-fallback .look-panel>*,
+html.motion-fallback .stage-controls,html.motion-fallback .stage-caption{
+  transform:none!important;opacity:1!important}
+@media print{
+  .line-inner,.look-panel>*,.stage-controls,.stage-caption{
+    transform:none!important;opacity:1!important}
+  .banner-art img{transform:none!important}
+}
