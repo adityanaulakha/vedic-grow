@@ -1,0 +1,7 @@
+node_modules
+dist
+.vercel
+# binary images are generated from committed .b64 files (scripts/decode-assets.mjs)
+public/assets/*.webp
+public/assets/*.jpg
+public/assets/*.png
