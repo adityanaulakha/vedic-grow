@@ -619,14 +619,16 @@ function tagReveal(sel,stagger){
     if(revealEls.indexOf(el)<0)revealEls.push(el);
   });
 }
+tagReveal(".look-stage-wrap",1);tagReveal(".look-panel",1);
+document.querySelectorAll(".look-panel").forEach(function(el){el.style.setProperty("--rd","90ms");});
 tagReveal(".sec-head>div",1);tagReveal(".sec-head>p",1);
-document.querySelectorAll(".sec-head>p").forEach(function(el){el.style.setProperty("--rd","40ms");});
+document.querySelectorAll(".sec-head>p").forEach(function(el){el.style.setProperty("--rd","80ms");});
 tagReveal(".space-chips",1);tagReveal(".filters",1);tagReveal(".shop-note",1);
 tagReveal(".pick-card",3);tagReveal(".cat-tile",3);
 tagReveal(".about-panel",1);tagReveal(".about-confirm",1);
 tagReveal(".soil-banner",1);tagReveal(".soil-item",3);
 tagReveal(".manifest",1);tagReveal(".desk-form",1);
-document.querySelectorAll(".desk-form").forEach(function(el){el.style.setProperty("--rd","40ms");});
+document.querySelectorAll(".desk-form").forEach(function(el){el.style.setProperty("--rd","120ms");});
 tagReveal(".faq-item",3);
 tagReveal(".foot-top>div",3);tagReveal(".foot-small",1);
 function markRevealed(el){

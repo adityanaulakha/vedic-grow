@@ -1,6 +1,6 @@
 /* ===== VedicGrow motion layer (2026-12-28) =====
    Elegant, visible animation — compositor only (transform/opacity).
-   No blur/filter/backdrop/animated shadow/clip-path. Durations are
+   No blur/filter/backdrop/animated shadow. Durations are
    deliberately perceptible (the previous pass simplified motion to
    near-invisible) while staying cheap on real devices. */
 
@@ -91,3 +91,155 @@ nav a::after{transition:transform .3s cubic-bezier(.22,1,.36,1)}
   .banner-copy>*{opacity:1;transform:none}
 }
 html.motion-manual-off .banner-copy>*{opacity:1!important;transform:none!important}
+
+/* ===== scroll animation pass (2026-12-28): photo top-to-bottom reveal,
+   per-section fade/slide/stagger. Transform/opacity/clip-path only,
+   once-only via IntersectionObserver (.in), stagger capped <=140ms.
+   Hidden start states exist only under html.motion-on; reduced motion,
+   manual-off, JS-failure fallback and print all force content visible. */
+
+/* stagger must survive the .in class flip; .settled clears the delay so
+   hover response is never delayed after the reveal */
+.pick-card.in,.cat-tile.in,.soil-item.in,.faq-item.in{
+  transition-delay:var(--rd,0ms),var(--rd,0ms),0ms}
+.pick-card.settled,.cat-tile.settled,.soil-item.settled,.faq-item.settled{
+  transition-delay:0ms}
+
+/* --- photos load top-to-bottom: clip wipe down + scale settle --- */
+html.motion-on .pick-card .pick-photo img,
+html.motion-on .cat-tile .cat-photo img,
+html.motion-on .soil-banner img{
+  clip-path:inset(0 0 100% 0);transform:scale(1.06);
+  transition:clip-path .8s cubic-bezier(.22,1,.36,1),
+             transform .8s cubic-bezier(.22,1,.36,1);
+  transition-delay:var(--rd,0ms)}
+html.motion-on .pick-card.in .pick-photo img,
+html.motion-on .cat-tile.in .cat-photo img,
+html.motion-on .soil-banner.in img{
+  clip-path:inset(0 0 0 0);transform:scale(1)}
+html.motion-on .pick-card.settled .pick-photo img,
+html.motion-on .cat-tile.settled .cat-photo img{
+  transition-delay:0ms}
+@media(hover:hover) and (pointer:fine){
+  html.motion-on .pick-card.in:hover .pick-photo img,
+  html.motion-on .cat-tile.in:hover .cat-photo img{transform:scale(1.035)}
+}
+/* soil banner caption rises after the wipe */
+html.motion-on .soil-banner figcaption{opacity:0;transform:translateY(10px);
+  transition:opacity .55s ease,transform .55s cubic-bezier(.22,1,.36,1);
+  transition-delay:.45s}
+html.motion-on .soil-banner.in figcaption{opacity:1;transform:none}
+
+/* card copy follows its photo */
+html.motion-on .pick-card .pick-body,
+html.motion-on .cat-tile .cat-body{opacity:0;transform:translateY(12px);
+  transition:opacity .6s ease,transform .6s cubic-bezier(.22,1,.36,1);
+  transition-delay:calc(var(--rd,0ms) + 180ms)}
+html.motion-on .pick-card.in .pick-body,
+html.motion-on .cat-tile.in .cat-body{opacity:1;transform:none}
+html.motion-on .cat-tile .cat-arrow{opacity:0;transform:translateX(-8px);
+  transition:opacity .5s ease,transform .5s cubic-bezier(.22,1,.36,1);
+  transition-delay:calc(var(--rd,0ms) + 320ms)}
+html.motion-on .cat-tile.in .cat-arrow{opacity:1;transform:none}
+
+/* --- lookbook stage reveal: frames wipe down, centre first --- */
+html.motion-on .look-stage-wrap .subject .matte{
+  clip-path:inset(0 0 100% 0);
+  transition:clip-path .85s cubic-bezier(.22,1,.36,1)}
+html.motion-on .look-stage-wrap .subject.pos-prev .matte,
+html.motion-on .look-stage-wrap .subject.pos-next .matte{transition-delay:.14s}
+html.motion-on .look-stage-wrap.in .subject .matte{clip-path:inset(0 0 0 0)}
+
+/* --- chips / filter buttons stagger in --- */
+html.motion-on .space-chips a,html.motion-on .filters button{
+  opacity:0;transform:translateY(10px);
+  transition:opacity .5s ease,transform .5s cubic-bezier(.22,1,.36,1),
+             background .25s ease,color .25s ease,border-color .25s ease}
+html.motion-on .space-chips.in a,html.motion-on .filters.in button{
+  opacity:1;transform:none}
+html.motion-on .space-chips a:nth-of-type(2),html.motion-on .filters button:nth-child(2){transition-delay:.07s}
+html.motion-on .space-chips a:nth-of-type(3),html.motion-on .filters button:nth-child(3){transition-delay:.14s}
+html.motion-on .filters button:nth-child(4){transition-delay:.21s}
+html.motion-on .filters button:nth-child(5){transition-delay:.28s}
+
+/* --- About: copy rises in sequence, fact rows slide in staggered.
+   Fade stagger chosen over count-up: the verified numbers (2022,
+   ISO 9001:2015, team/turnover as listed) read wrong counting. --- */
+html.motion-on .about-panel .about-copy>*,
+html.motion-on .about-panel .about-facts li{opacity:0;
+  transition:opacity .6s ease,transform .6s cubic-bezier(.22,1,.36,1)}
+html.motion-on .about-panel .about-copy>*{transform:translateY(16px)}
+html.motion-on .about-panel .about-facts li{transform:translateX(20px)}
+html.motion-on .about-panel.in .about-copy>*,
+html.motion-on .about-panel.in .about-facts li{opacity:1;transform:none}
+html.motion-on .about-panel .about-copy>*:nth-child(2){transition-delay:.08s}
+html.motion-on .about-panel .about-copy>*:nth-child(3){transition-delay:.16s}
+html.motion-on .about-panel .about-copy>*:nth-child(4){transition-delay:.24s}
+html.motion-on .about-panel .about-facts li:nth-child(1){transition-delay:.1s}
+html.motion-on .about-panel .about-facts li:nth-child(2){transition-delay:.17s}
+html.motion-on .about-panel .about-facts li:nth-child(3){transition-delay:.24s}
+html.motion-on .about-panel .about-facts li:nth-child(4){transition-delay:.31s}
+html.motion-on .about-panel .about-facts li:nth-child(5){transition-delay:.38s}
+html.motion-on .about-panel .about-facts li:nth-child(6){transition-delay:.45s}
+
+/* --- Soil rows slide from left, FAQ from right --- */
+html.motion-on .soil-item{transform:translateX(-26px)}
+html.motion-on .soil-item.in{transform:none}
+html.motion-on .faq-item{transform:translateX(26px)}
+html.motion-on .faq-item.in{transform:none}
+
+/* --- Order desk: manifest and form meet in the middle --- */
+html.motion-on .manifest{transform:translateX(-24px)}
+html.motion-on .desk-form{transform:translateX(24px)}
+html.motion-on .manifest.in,html.motion-on .desk-form.in{transform:none}
+
+/* --- Footer columns stagger, small print last --- */
+html.motion-on .foot-top>div:nth-child(2){transition-delay:.09s}
+html.motion-on .foot-top>div:nth-child(3){transition-delay:.18s}
+html.motion-on .foot-small{transition-delay:.24s}
+
+/* --- safety: reduced / manual-off / JS-failure / print = visible --- */
+@media(prefers-reduced-motion:reduce){
+  html.motion-on .pick-card .pick-photo img,
+  html.motion-on .cat-tile .cat-photo img,
+  html.motion-on .soil-banner img,
+  html.motion-on .look-stage-wrap .subject .matte{clip-path:none;transform:none}
+  html.motion-on .pick-body,html.motion-on .cat-body,html.motion-on .cat-arrow,
+  html.motion-on .soil-banner figcaption,html.motion-on .space-chips a,
+  html.motion-on .filters button,html.motion-on .about-copy>*,
+  html.motion-on .about-facts li,html.motion-on .soil-item,
+  html.motion-on .faq-item,html.motion-on .manifest,html.motion-on .desk-form{
+    opacity:1;transform:none;transition-duration:.01ms!important;
+    transition-delay:0ms!important}
+}
+html.motion-manual-off .pick-photo img,html.motion-manual-off .cat-photo img,
+html.motion-manual-off .soil-banner img,html.motion-manual-off .subject .matte{
+  clip-path:none!important;transform:none!important}
+html.motion-manual-off .pick-body,html.motion-manual-off .cat-body,
+html.motion-manual-off .cat-arrow,html.motion-manual-off .soil-banner figcaption,
+html.motion-manual-off .space-chips a,html.motion-manual-off .filters button,
+html.motion-manual-off .about-copy>*,html.motion-manual-off .about-facts li,
+html.motion-manual-off .soil-item,html.motion-manual-off .faq-item,
+html.motion-manual-off .manifest,html.motion-manual-off .desk-form,
+html.motion-manual-off .look-stage-wrap,html.motion-manual-off .look-panel{
+  opacity:1!important;transform:none!important}
+html.motion-fallback .reveal,html.motion-fallback .sec-head>div,
+html.motion-fallback .sec-head>p,html.motion-fallback .pick-card,
+html.motion-fallback .cat-tile,html.motion-fallback .soil-item,
+html.motion-fallback .faq-item,html.motion-fallback .manifest,
+html.motion-fallback .desk-form,html.motion-fallback .foot-top>div,
+html.motion-fallback .foot-small,html.motion-fallback .pick-body,
+html.motion-fallback .cat-body,html.motion-fallback .cat-arrow,
+html.motion-fallback .soil-banner figcaption,html.motion-fallback .space-chips a,
+html.motion-fallback .filters button,html.motion-fallback .about-copy>*,
+html.motion-fallback .about-facts li,html.motion-fallback .look-stage-wrap,
+html.motion-fallback .look-panel{opacity:1!important;transform:none!important}
+html.motion-fallback .pick-photo img,html.motion-fallback .cat-photo img,
+html.motion-fallback .soil-banner img,html.motion-fallback .subject .matte{
+  clip-path:none!important;transform:none!important}
+@media print{
+  .pick-photo img,.cat-photo img,.soil-banner img,.subject .matte{
+    clip-path:none!important;transform:none!important}
+  .pick-body,.cat-body,.about-copy>*,.about-facts li,.soil-item,.faq-item{
+    opacity:1!important;transform:none!important}
+}
