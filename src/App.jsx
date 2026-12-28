@@ -10,6 +10,7 @@ import OrderDesk from './components/OrderDesk.jsx';
 import FAQ from './components/FAQ.jsx';
 import Footer from './components/Footer.jsx';
 import BagDrawer from './components/BagDrawer.jsx';
+import Motion from './components/Motion.jsx';
 import { initVedicGrow } from './legacy.js';
 
 export default function App() {
@@ -27,6 +28,7 @@ export default function App() {
       <FAQ />
       <Footer />
       <BagDrawer />
+      <Motion />
     </div>
   );
 }

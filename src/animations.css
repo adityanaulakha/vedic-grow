@@ -1,0 +1,93 @@
+/* ===== VedicGrow motion layer (2026-12-28) =====
+   Elegant, visible animation — compositor only (transform/opacity).
+   No blur/filter/backdrop/animated shadow/clip-path. Durations are
+   deliberately perceptible (the previous pass simplified motion to
+   near-invisible) while staying cheap on real devices. */
+
+/* --- scroll reveals: rise + fade, once, staggered via --rd --- */
+html.motion-on .reveal,html.motion-on .sec-head>div,html.motion-on .sec-head>p,
+html.motion-on .filters,html.motion-on .shop-note,html.motion-on .soil-photo,
+html.motion-on .manifest,html.motion-on .desk-form,html.motion-on .foot-top>div,
+html.motion-on .foot-small,html.motion-on .facts-strip>div,
+html.motion-on .soil-copy>h3,html.motion-on .soil-copy>p,html.motion-on .fact,
+html.motion-on .foot-giant{
+  opacity:0;transform:translateY(22px);
+  transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1);
+  transition-delay:var(--rd,0ms);will-change:auto}
+html.motion-on .reveal.in,html.motion-on .sec-head>div.in,html.motion-on .sec-head>p.in,
+html.motion-on .filters.in,html.motion-on .shop-note.in,html.motion-on .soil-photo.in,
+html.motion-on .manifest.in,html.motion-on .desk-form.in,html.motion-on .foot-top>div.in,
+html.motion-on .foot-small.in,html.motion-on .facts-strip>div.in,
+html.motion-on .soil-copy>h3.in,html.motion-on .soil-copy>p.in,html.motion-on .fact.in,
+html.motion-on .foot-giant.in{opacity:1;transform:none}
+/* section label rule grows in */
+html.motion-on .sec-head .label::before{transform:scaleX(0);transform-origin:left;
+  transition:transform .7s cubic-bezier(.22,1,.36,1) .15s}
+html.motion-on .sec-head>div.in .label::before{transform:scaleX(1)}
+
+/* --- hero banner: crossfade + staggered copy rise --- */
+.banner-slide{transition:opacity .7s ease,visibility 0s linear .7s}
+.banner-slide.on{transition:opacity .7s ease}
+.banner-copy>*{opacity:0;transform:translateY(16px);
+  transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1)}
+.banner-slide.on .banner-copy>*{opacity:1;transform:none}
+.banner-slide.on .banner-eyebrow{transition-delay:.05s}
+.banner-slide.on .banner-title{transition-delay:.13s}
+.banner-slide.on .banner-sub{transition-delay:.21s}
+.banner-slide.on .banner-cta-row{transition-delay:.29s}
+.banner-slide.on .banner-note{transition-delay:.35s}
+html:not(.motion-on) .banner-copy>*{opacity:1;transform:none;transition:none}
+.banner-cta{transition:background .25s ease,color .25s ease,transform .25s ease}
+.banner-cta:hover{transform:translateY(-2px)}
+.banner-cta span{display:inline-block;transition:transform .25s ease}
+.banner-cta:hover span{transform:translateX(4px)}
+.banner-arrow{transition:background .25s ease,color .25s ease,transform .2s ease}
+.banner-arrow:hover{transform:scale(1.08)}
+.banner-dot i{transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .25s ease}
+
+/* --- lookbook: coordinated travel, panel + cards --- */
+:root{--look-dur:650ms}
+.subject{transition:transform var(--look-dur) cubic-bezier(.22,1,.36,1),opacity .5s ease;
+  filter:none;will-change:auto}
+.subject.pos-prev,.subject.pos-next{filter:none}
+.look-product .thumb img{transition:opacity .5s ease;transition-delay:var(--slot-delay,0ms)}
+.look-product{transition:transform .3s ease}
+.look-product:hover{transform:translateY(-3px)}
+.stage-arrow{transition:transform .2s ease,background .25s ease,color .25s ease}
+.stage-arrow:hover{transform:scale(1.1)}
+#lookPrev:hover{transform:scale(1.1) translateX(-2px)}
+#lookNext:hover{transform:scale(1.1) translateX(2px)}
+
+/* --- cards: gentle lift + image settle on hover (desktop pointers) --- */
+.pick-card,.cat-tile,.soil-item,.faq-item{
+  transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1),border-color .25s ease;
+  transition-delay:var(--rd,0ms),var(--rd,0ms),0ms}
+.pick-card.in,.cat-tile.in,.soil-item.in,.faq-item.in{transition-delay:0ms}
+@media(hover:hover) and (pointer:fine){
+  .pick-card.in:hover,.cat-tile.in:hover{transform:translateY(-5px)}
+  .pick-card .pick-photo img,.cat-tile .cat-photo img{
+    transition:transform .6s cubic-bezier(.22,1,.36,1)}
+  .pick-card:hover .pick-photo img,.cat-tile:hover .cat-photo img{transform:scale(1.035)}
+  .soil-item.in:hover{transform:translateY(-3px)}
+}
+.btn,.bag-btn,.look-add,.mini-add{
+  transition:background .25s ease,color .25s ease,border-color .25s ease,transform .2s ease}
+.btn:hover,.bag-btn:hover,.look-add:hover{transform:translateY(-2px)}
+.btn:active,.bag-btn:active,.look-add:active,.mini-add:active{transform:scale(.97)}
+nav a::after{transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.faq-q .plus{transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.drawer{transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.drawer-scrim{transition:opacity .3s ease}
+
+/* --- reduced motion: everything settles instantly, content visible --- */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .banner-slide,.banner-copy>*,.subject,.look-product .thumb img,
+  html.motion-on .reveal,html.motion-on .sec-head>div,html.motion-on .sec-head>p,
+  .pick-card,.cat-tile,.soil-item,.faq-item,.drawer{
+    transition-duration:.01ms!important;transition-delay:0ms!important}
+  html.motion-on .reveal,html.motion-on .sec-head>div,html.motion-on .sec-head>p{
+    opacity:1;transform:none}
+  .banner-copy>*{opacity:1;transform:none}
+}
+html.motion-manual-off .banner-copy>*{opacity:1!important;transform:none!important}
