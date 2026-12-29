@@ -100,7 +100,9 @@ section{padding:clamp(44px,6vw,76px) 0}
 .sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}
 .sec-head h2{margin-top:10px}
 .look-count{font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--muted);white-space:nowrap}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0ms)}
+/* visible by default; .pre (JS-armed, below fold only) is the hidden start */
+.reveal{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0ms)}
+.reveal.pre{opacity:0;transform:translateY(22px)}
 .reveal.in{opacity:1;transform:none}
 
 /* lookbook — emerald editorial, arch photo, no nested frames */

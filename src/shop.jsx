@@ -44,11 +44,42 @@ function parseRoute() {
 }
 function useReveal(dep) {
   useEffect(() => {
-    const els = document.querySelectorAll('.reveal:not(.in)');
-    if (reducedMotion() || !('IntersectionObserver' in window)) { els.forEach(el=>el.classList.add('in')); return; }
-    const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);} }),{rootMargin:'0px 0px 8% 0px',threshold:.06});
-    els.forEach(el=>io.observe(el));
-    return ()=>io.disconnect();
+    // Content is visible by default. JS only arms (.pre) elements that are
+    // safely below the fold, so a stalled observer can never blank a section.
+    const els = [...document.querySelectorAll('.reveal:not(.in)')];
+    if (!els.length) return undefined;
+    const show = el => { el.classList.remove('pre'); el.classList.add('in'); };
+    if (reducedMotion() || !('IntersectionObserver' in window)) { els.forEach(show); return undefined; }
+    let io;
+    try {
+      io = new IntersectionObserver(es=>es.forEach(e=>{
+        if (e.isIntersecting) { show(e.target); io.unobserve(e.target); }
+      }), { rootMargin:'0px 0px 15% 0px', threshold:0 });
+    } catch { els.forEach(show); return undefined; }
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    els.forEach(el=>{
+      const r = el.getBoundingClientRect();
+      // In view, above view (reload at scrolled position / fast scroll past),
+      // or a tall element already spanning the viewport: show immediately.
+      if (r.top < vh * 0.92) show(el);
+      else { el.classList.add('pre'); io.observe(el); }
+    });
+    // Failsafes independent of IntersectionObserver (Safari stalls):
+    // reveal anything that has reached the viewport on scroll/resize,
+    // and sweep once shortly after mount and periodically thereafter.
+    const sweep = () => {
+      const h = window.innerHeight || document.documentElement.clientHeight;
+      document.querySelectorAll('.reveal.pre').forEach(el=>{
+        if (el.getBoundingClientRect().top < h * 1.15) { show(el); io.unobserve(el); }
+      });
+    };
+    const t1 = setTimeout(sweep, 1200);
+    const iv = setInterval(sweep, 1500);
+    window.addEventListener('scroll', sweep, { passive:true });
+    window.addEventListener('resize', sweep);
+    return ()=>{ io.disconnect(); clearTimeout(t1); clearInterval(iv);
+      window.removeEventListener('scroll', sweep);
+      window.removeEventListener('resize', sweep); };
   },[dep]);
 }
 
