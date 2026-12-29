@@ -106,12 +106,14 @@ section{padding:clamp(44px,6vw,76px) 0}
 /* lookbook — emerald editorial, arch photo, no nested frames */
 .looks{background:var(--forest-deep);color:var(--ivory);padding:clamp(40px,5vw,64px) 0;overflow:clip}
 .look-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(28px,4.5vw,68px);align-items:center}
-.stage{position:relative;height:min(680px,78vh);min-height:540px;border-radius:340px 340px 22px 22px;
+.stage{position:relative;width:min(600px,100%);margin-inline:auto;height:min(680px,78vh);min-height:540px;border-radius:340px 340px 22px 22px;
   overflow:hidden;background:var(--emerald);touch-action:pan-y}
 .subject{position:absolute;inset:0;opacity:0;transform:scale(1.04);pointer-events:none;
   transition:opacity .65s ease,transform .8s var(--ease)}
 .subject.active{opacity:1;transform:none}
-.subject img{width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.subject img{width:100%;height:100%;object-fit:cover;object-position:50% 32%}
+.subject:nth-child(2) img{object-position:50% 40%}
+.subject:nth-child(3) img{object-position:50% 34%}
 .stage-tag{position:absolute;left:22px;bottom:20px;z-index:3;background:rgba(8,63,44,.82);color:var(--ivory);
   font-size:.78rem;font-weight:600;letter-spacing:.06em;padding:8px 14px;border-radius:999px}
 .stage-bar{position:absolute;right:18px;bottom:16px;z-index:3;display:flex;gap:8px}
@@ -154,9 +156,22 @@ section{padding:clamp(44px,6vw,76px) 0}
 .filters button{padding:10px 18px;border:1px solid var(--line);border-radius:999px;font-weight:600;background:transparent;transition:background .25s,color .25s}
 .filters button.on{background:var(--forest);color:var(--ivory);border-color:var(--forest)}
 .filters button:hover{border-color:var(--leaf)}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.card{transition:transform .35s var(--ease)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:stretch}
+.card{display:flex;flex-direction:column;height:100%;transition:transform .35s var(--ease)}
 .card:hover{transform:translateY(-4px)}
+.card-photo{aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:var(--matte);flex:none}
+.card:nth-child(4n+2) .card-photo{background:#fdf0d7}
+.card:nth-child(4n+3) .card-photo{background:#fbe9df}
+.card:nth-child(4n+4) .card-photo{background:#e2f0e8}
+.card-photo img{width:100%;height:100%;object-fit:contain;object-position:50% 50%}
+.card .tile-cat{margin-top:14px}
+.card h3{font-size:1.32rem;line-height:1.15;min-height:2.3em;margin:5px 0 6px}
+.card .price{margin-top:auto;font-weight:600;color:var(--forest);font-size:.95rem}
+.card .add-btn{margin-top:12px;width:100%;height:48px;min-height:48px;padding:0 16px;white-space:nowrap;
+  background:var(--forest);color:var(--ivory);font-weight:600;border-radius:999px;
+  transition:background .25s,transform .2s}
+.card .add-btn:hover{background:var(--terra)}
+.card .add-btn:active{transform:scale(.98)}
 .empty{color:var(--muted);padding:28px 0}.empty button{text-decoration:underline;font-weight:600;color:var(--forest)}
 
 /* soil */
