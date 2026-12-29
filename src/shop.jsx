@@ -28,11 +28,11 @@ const HERO = [
 ];
 const CATS = [
   { key:'all', label:'All plants', img:'/assets/plant-topiary-tower.webp', blurb:'Every photographed specimen' },
-  { key:'specimen', label:'Topiary', img:'/assets/plant-topiary-tower.webp', blurb:'Statement forms, pruned in tiers' },
-  { key:'bonsai', label:'Bonsai', img:'/assets/plant-bonsai-bowl.webp', blurb:'Old roots, quiet canopy' },
-  { key:'woven', label:'Woven', img:'/assets/plant-spiral-woven.webp', blurb:'Lattice and spiral stem forms' },
-  { key:'hanging', label:'Hanging', img:'/assets/plant-hanging-jade.webp', blurb:'Green at eye level and above' },
-  { key:'soil', label:'Soil & Care', img:'/assets/vermicompost-560.webp', blurb:'Listed range from vedicgrow.com' },
+  { key:'specimen', label:'Topiary', img:'/assets/cat-topiary.webp', blurb:'Statement forms, pruned in tiers' },
+  { key:'bonsai', label:'Bonsai', img:'/assets/cat-bonsai.webp', blurb:'Old roots, quiet canopy' },
+  { key:'woven', label:'Woven', img:'/assets/cat-woven.webp', blurb:'Lattice and spiral stem forms' },
+  { key:'hanging', label:'Hanging', img:'/assets/cat-hanging.webp', blurb:'Green at eye level and above' },
+  { key:'soil', label:'Soil & Care', img:'/assets/cat-soil.webp', blurb:'Listed range from vedicgrow.com' },
 ];
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const priceLabel = p => p.price || 'Enquire for price';
@@ -203,11 +203,17 @@ export default function App(){
         <Link to="/collections" className="ghost">All collections →</Link></div>
       <div className="cat-grid">
         {CATS.slice(1).map((c,i)=>(
-          <button key={c.key} className="cat-card reveal" style={{'--d':`${i*60}ms`}} onClick={()=>shopCat(c.key)}>
-            <span className="cat-card-photo"><img src={c.img} alt="" loading="lazy" decoding="async" /></span>
-            <span className="cat-card-copy"><b>{c.label}</b><small>{c.blurb}</small><em>Shop →</em></span>
+          <button key={c.key} className={`cat-card reveal${i===0?' featured':''}`} style={{'--d':`${i*70}ms`}}
+            onClick={()=>shopCat(c.key)} aria-label={`Shop ${c.label}`}>
+            <img src={c.img} alt="" width="960" height="1200" loading="lazy" decoding="async" />
+            <span className="cat-shade" aria-hidden="true" />
+            <span className="cat-card-copy">
+              <span className="cat-card-text"><b>{c.label}</b>{i===0&&<small>{c.blurb}</small>}</span>
+              <span className="cat-arrow" aria-hidden="true">→</span>
+            </span>
           </button>))}
       </div>
+      <p className="micro cat-note">Category imagery is illustrative · actual photographed plants are in the shop</p>
     </div></section>);
 
   const Module=({label,title,note,items,badge,className=''})=>(
@@ -315,14 +321,18 @@ export default function App(){
         <h1 className="page-title">Shop by <em>form</em></h1></div></div>
       <div className="collection-grid">
         {CATS.slice(1).map((c,i)=>(
-          <article key={c.key} className="collection-card reveal" style={{'--d':`${i*60}ms`}}>
-            <button className="collection-photo" onClick={()=>shopCat(c.key)} aria-label={`Shop ${c.label}`}>
-              <img src={c.img} alt="" loading="lazy" decoding="async" /></button>
-            <h2>{c.label}</h2><p>{c.blurb}</p>
-            <p className="micro">{PRODUCTS.filter(p=>p.cat===c.key).length} photographed / listed item(s)</p>
-            <button className="cta" onClick={()=>shopCat(c.key)}>Shop {c.label}</button>
-          </article>))}
+          <button key={c.key} className={`collection-card reveal${i===0?' featured':''}`} style={{'--d':`${i*70}ms`}}
+            onClick={()=>shopCat(c.key)} aria-label={`Shop ${c.label}`}>
+            <img src={c.img} alt="" width="960" height="1200" loading="lazy" decoding="async" />
+            <span className="cat-shade" aria-hidden="true" />
+            <span className="cat-card-copy">
+              <span className="cat-card-text"><b>{c.label}</b>
+                <small>{c.blurb} · {PRODUCTS.filter(p=>p.cat===c.key).length} item(s)</small></span>
+              <span className="cat-arrow" aria-hidden="true">→</span>
+            </span>
+          </button>))}
       </div>
+      <p className="micro cat-note">Category imagery is illustrative · actual photographed plants are in the shop</p>
       <Lookbook/>
     </div></main>);
 
@@ -384,7 +394,7 @@ export default function App(){
               <button className="ghost" onClick={()=>shopCat(c.key)}>Shop {c.label}</button>
             </article>))}
           <article className="offer-card reveal" style={{'--d':'210ms'}}>
-            <span className="offer-photo"><img src="/assets/vermicompost-560.webp" alt="Dark vermicompost texture" loading="lazy" decoding="async" /></span>
+            <span className="offer-photo"><img src="/assets/cat-soil.webp" alt="Illustrative photograph of hands holding potting mix with garden tools" loading="lazy" decoding="async" /></span>
             <h3>Soil &amp; Care</h3><p>Listed range on vedicgrow.com — vermicompost ₹149, potting soil ₹200, earthworms ₹140, tool set ₹289, as listed.</p>
             <Link to="/soil-care" className="ghost">Shop Soil &amp; Care</Link>
           </article>
