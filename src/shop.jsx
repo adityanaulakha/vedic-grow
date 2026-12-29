@@ -371,7 +371,7 @@ export default function App(){
     <main className="page"><div className="wrap">
       <p className="crumbs"><Link to="/">Home</Link> / Soil &amp; Care</p>
       <div className="soil-hero reveal">
-        <figure className="soil-hero-fig"><img src="/assets/banner-greenery-desktop-1540.webp" alt="Illustrative photograph of lush garden greenery" />
+        <figure className="soil-hero-fig"><img src="/assets/soil-hero.webp" alt="Illustrative photograph of hands adding potting mix to a terracotta pot" width="960" height="1200" decoding="async" />
           <figcaption>Illustrative imagery</figcaption></figure>
         <div><p className="label">Soil &amp; Care</p><h1 className="page-title">Listed on <em>vedicgrow.com</em></h1>
           <p>Prices below are as listed on the official shop when checked. Confirm price and stock before ordering.</p>
