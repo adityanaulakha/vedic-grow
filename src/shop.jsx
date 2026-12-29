@@ -1,14 +1,21 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 const PLANTS = [
-  { id:'topiary-tower', cat:'specimen', catLabel:'Specimen', name:'Multi-Tier Topiary Tree', img:'assets/plant-topiary-tower.webp', alt:'Multi-tier cloud-pruned topiary tree with thick pale trunks' },
-  { id:'cloud-bonsai', cat:'bonsai', catLabel:'Bonsai', name:'Cloud-Pruned Bonsai', img:'assets/plant-cloud-bonsai.webp', alt:'Cloud-pruned bonsai in a shallow bowl' },
-  { id:'bonsai-bowl', cat:'bonsai', catLabel:'Bonsai', name:'Bonsai in Bowl', img:'assets/plant-bonsai-bowl.webp', alt:'Dense green bonsai with exposed roots in a large white bowl' },
-  { id:'woven-lattice', cat:'woven', catLabel:'Woven form', name:'Woven Lattice Tree', img:'assets/plant-woven-lattice.webp', alt:'Specimen tree with a woven lattice trunk form' },
-  { id:'spiral-woven', cat:'woven', catLabel:'Woven form', name:'Spiral Woven-Stem Plant', img:'assets/plant-spiral-woven.webp', alt:'Spiral woven-stem plant in a pot' },
-  { id:'hanging-jade', cat:'hanging', catLabel:'Hanging', name:'Hanging Plant Basket', img:'assets/plant-hanging-jade.webp', alt:'Mounded plant in a hanging basket' },
+  { id:'topiary-tower', type:'plant', cat:'specimen', catLabel:'Specimen', name:'Multi-Tier Topiary Tree', img:'/assets/plant-topiary-tower.webp', alt:'Multi-tier cloud-pruned topiary tree with thick pale trunks', price:null },
+  { id:'cloud-bonsai', type:'plant', cat:'bonsai', catLabel:'Bonsai', name:'Cloud-Pruned Bonsai', img:'/assets/plant-cloud-bonsai.webp', alt:'Cloud-pruned bonsai in a shallow bowl', price:null },
+  { id:'bonsai-bowl', type:'plant', cat:'bonsai', catLabel:'Bonsai', name:'Bonsai in Bowl', img:'/assets/plant-bonsai-bowl.webp', alt:'Dense green bonsai with exposed roots in a large white bowl', price:null },
+  { id:'woven-lattice', type:'plant', cat:'woven', catLabel:'Woven form', name:'Woven Lattice Tree', img:'/assets/plant-woven-lattice.webp', alt:'Specimen tree with a woven lattice trunk form', price:null },
+  { id:'spiral-woven', type:'plant', cat:'woven', catLabel:'Woven form', name:'Spiral Woven-Stem Plant', img:'/assets/plant-spiral-woven.webp', alt:'Spiral woven-stem plant in a pot', price:null },
+  { id:'hanging-jade', type:'plant', cat:'hanging', catLabel:'Hanging', name:'Hanging Plant Basket', img:'/assets/plant-hanging-jade.webp', alt:'Mounded plant in a hanging basket', price:null },
 ];
-const byId = Object.fromEntries(PLANTS.map(p=>[p.id,p]));
+const SOIL = [
+  { id:'vermicompost', type:'soil', cat:'soil', catLabel:'Soil & Care', name:'Vermicompost Fertilizer', sub:'1 kg · as listed', price:'₹149', img:'/assets/vermicompost-1000.webp', alt:'Cupped hands holding dark vermicompost' },
+  { id:'potting', type:'soil', cat:'soil', catLabel:'Soil & Care', name:'Garden Potting Soil', sub:'5 kg · as listed', price:'₹200', img:'/assets/banner-greenery-desktop-1540.webp', alt:'Illustrative greenery photograph', imageNote:'Illustrative image · product photo to confirm' },
+  { id:'earthworms', type:'soil', cat:'soil', catLabel:'Soil & Care', name:'Earthworms — Eisenia fetida', sub:'As listed', price:'₹140', img:'/assets/vermicompost-560.webp', alt:'Dark vermicompost texture', imageNote:'Illustrative image · product photo to confirm' },
+  { id:'tools', type:'soil', cat:'soil', catLabel:'Soil & Care', name:'Hand Gardening Tool Set', sub:'As listed', price:'₹289', img:'/assets/banner-home-desktop-1540.webp', alt:'Illustrative garden photograph', imageNote:'Illustrative image · product photo to confirm' },
+];
+const PRODUCTS = [...PLANTS, ...SOIL];
+const byId = Object.fromEntries(PRODUCTS.map(p=>[p.id,p]));
 const LOOKS = [
   { name:'Statement Topiary', hero:'topiary-tower', items:['topiary-tower','cloud-bonsai','woven-lattice'] },
   { name:'Bonsai Corner', hero:'bonsai-bowl', items:['bonsai-bowl','cloud-bonsai','spiral-woven'] },
@@ -20,140 +27,190 @@ const HERO = [
   { img:'hero-hanging', look:2, eyebrow:'Woven & Hanging', title:<>Green, at<br/><em>every level.</em></>, line:'Woven stems below. Hanging green above.', alt:'Illustrative photograph of a hanging basket and specimen plant in a sunlit room' },
 ];
 const CATS = [
-  { key:'all', label:'All plants', img:'assets/plant-topiary-tower.webp' },
-  { key:'specimen', label:'Topiary', img:'assets/plant-topiary-tower.webp' },
-  { key:'bonsai', label:'Bonsai', img:'assets/plant-bonsai-bowl.webp' },
-  { key:'woven', label:'Woven', img:'assets/plant-spiral-woven.webp' },
-  { key:'hanging', label:'Hanging', img:'assets/plant-hanging-jade.webp' },
-  { key:'soil', label:'Soil & Care', img:'assets/vermicompost-560.webp' },
-];
-const SOIL = [
-  { id:'vermicompost', name:'Vermicompost Fertilizer', sub:'1 kg · as listed', price:'₹149' },
-  { id:'potting', name:'Garden Potting Soil', sub:'5 kg · as listed', price:'₹200' },
-  { id:'earthworms', name:'Earthworms — Eisenia fetida', sub:'As listed', price:'₹140' },
-  { id:'tools', name:'Hand Gardening Tool Set', sub:'As listed', price:'₹289' },
+  { key:'all', label:'All plants', img:'/assets/plant-topiary-tower.webp', blurb:'Every photographed specimen' },
+  { key:'specimen', label:'Topiary', img:'/assets/plant-topiary-tower.webp', blurb:'Statement forms, pruned in tiers' },
+  { key:'bonsai', label:'Bonsai', img:'/assets/plant-bonsai-bowl.webp', blurb:'Old roots, quiet canopy' },
+  { key:'woven', label:'Woven', img:'/assets/plant-spiral-woven.webp', blurb:'Lattice and spiral stem forms' },
+  { key:'hanging', label:'Hanging', img:'/assets/plant-hanging-jade.webp', blurb:'Green at eye level and above' },
+  { key:'soil', label:'Soil & Care', img:'/assets/vermicompost-560.webp', blurb:'Listed range from vedicgrow.com' },
 ];
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const priceLabel = p => p.price || 'Enquire for price';
 
+function parseRoute() {
+  const path = window.location.pathname.replace(/\/+$/,'') || '/';
+  const params = new URLSearchParams(window.location.search);
+  return { path, params };
+}
 function useReveal(dep) {
   useEffect(() => {
     const els = document.querySelectorAll('.reveal:not(.in)');
-    if (reducedMotion() || !('IntersectionObserver' in window)) {
-      els.forEach(el => el.classList.add('in')); return;
-    }
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    }), { rootMargin:'0px 0px 8% 0px', threshold:.08 });
-    els.forEach(el => io.observe(el));
-    return () => io.disconnect();
-  }, [dep]);
+    if (reducedMotion() || !('IntersectionObserver' in window)) { els.forEach(el=>el.classList.add('in')); return; }
+    const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);} }),{rootMargin:'0px 0px 8% 0px',threshold:.06});
+    els.forEach(el=>io.observe(el));
+    return ()=>io.disconnect();
+  },[dep]);
 }
 
-export default function App() {
-  const [hero, setHero] = useState(0);
-  const [look, setLook] = useState(0);
-  const [filter, setFilter] = useState('all');
-  const [query, setQuery] = useState('');
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [bagOpen, setBagOpen] = useState(false);
-  const [bag, setBag] = useState({});
-  const [note, setNote] = useState('');
-  const [copied, setCopied] = useState(false);
-  const heroRef = useRef(null), lookRef = useRef(null);
-  const pause = useRef({ hero:false, look:false });
-  const overlayRef = useRef(false);
-  overlayRef.current = bagOpen || searchOpen || menuOpen;
-  const heroSwipe = useRef(null), lookSwipe = useRef(null);
-  useReveal(filter + query);
+export default function App(){
+  const [route,setRoute]=useState(parseRoute);
+  const [hero,setHero]=useState(0);
+  const [look,setLook]=useState(0);
+  const [filter,setFilter]=useState(()=>parseRoute().params.get('cat')||'all');
+  const [query,setQuery]=useState(()=>parseRoute().params.get('q')||'');
+  const [searchOpen,setSearchOpen]=useState(false);
+  const [menuOpen,setMenuOpen]=useState(false);
+  const [bagOpen,setBagOpen]=useState(false);
+  const [bag,setBag]=useState(()=>{ try{return JSON.parse(localStorage.getItem('vg-bag')||'{}');}catch{return{};} });
+  const [note,setNote]=useState('');
+  const [copied,setCopied]=useState(false);
+  const heroRef=useRef(null), lookRef=useRef(null);
+  const pause=useRef({hero:false,look:false});
+  const overlayRef=useRef(false); overlayRef.current=bagOpen||searchOpen||menuOpen;
+  const heroSwipe=useRef(null), lookSwipe=useRef(null);
+  useReveal(route.path+filter+query+look);
 
-  const bagCount = Object.values(bag).reduce((n,i)=>n+i.qty,0);
-  const add = (item) => {
-    setBag(b => ({ ...b, [item.id]: { ...item, qty:(b[item.id]?.qty||0)+1 } }));
-    setNote(`${item.name} added to bag`);
+  const navigate=(to,replace=false)=>{
+    if(to!==window.location.pathname+window.location.search) window.history[replace?'replaceState':'pushState']({},'',to);
+    setRoute(parseRoute()); setMenuOpen(false); setSearchOpen(false);
+    window.scrollTo({top:0,behavior:'auto'});
   };
-  const addPlant = p => add({ id:p.id, name:p.name, sub:`${p.catLabel} · Enquire for price` });
-  const addLook = () => {
-    setBag(b => { const n={...b}; LOOKS[look].items.forEach(id=>{ if(!n[id]){const p=byId[id]; n[id]={id,name:p.name,sub:`${p.catLabel} · Enquire for price`,qty:1};} }); return n; });
-    setNote(`${LOOKS[look].name} added to bag`);
-  };
-  const goLook = (i) => setLook((i+LOOKS.length)%LOOKS.length);
-  const shopCat = (key) => {
-    const behavior = reducedMotion() ? 'auto' : 'smooth';
-    if (key==='soil') { document.getElementById('soil')?.scrollIntoView({behavior}); return; }
-    setFilter(key); setQuery('');
-    document.getElementById('shop')?.scrollIntoView({behavior});
-  };
+  useEffect(()=>{
+    const onPop=()=>{setRoute(parseRoute());};
+    window.addEventListener('popstate',onPop); return ()=>window.removeEventListener('popstate',onPop);
+  },[]);
+  useEffect(()=>{ localStorage.setItem('vg-bag',JSON.stringify(bag)); },[bag]);
+  useEffect(()=>{
+    const cat=route.params.get('cat'); if(cat) setFilter(cat);
+    const q=route.params.get('q'); if(q!==null) setQuery(q);
+    document.title = route.path==='/' ? 'VedicGrow — Shop Plants · Living Sculpture, Based at Delhi'
+      : route.path.startsWith('/product/') ? `${byId[route.path.split('/')[2]]?.name||'Product'} · VedicGrow`
+      : `${route.path.slice(1).replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase())} · VedicGrow`;
+  },[route]);
 
-  useEffect(() => {
-    let visible=true, timer;
-    const tick=()=>{ timer=setTimeout(()=>{ if(visible&&!pause.current.hero&&!overlayRef.current&&!document.hidden&&!reducedMotion()) setHero(h=>(h+1)%HERO.length); tick(); },6500); };
-    const io=new IntersectionObserver(e=>{visible=e[0].isIntersecting;},{threshold:.3});
-    if(heroRef.current) io.observe(heroRef.current);
-    tick(); return ()=>{clearTimeout(timer);io.disconnect();};
-  }, []);
-  useEffect(() => {
-    let visible=false, timer;
-    const tick=()=>{ timer=setTimeout(()=>{ if(visible&&!pause.current.look&&!overlayRef.current&&!document.hidden&&!reducedMotion()) setLook(l=>(l+1)%LOOKS.length); tick(); },8000); };
-    const io=new IntersectionObserver(e=>{visible=e[0].isIntersecting;},{threshold:.25});
-    if(lookRef.current) io.observe(lookRef.current);
-    tick(); return ()=>{clearTimeout(timer);io.disconnect();};
-  }, []);
-  useEffect(() => {
-    const onKey=e=>{ if(e.key==='Escape'){setBagOpen(false);setSearchOpen(false);setMenuOpen(false);} };
-    document.addEventListener('keydown',onKey);
-    document.body.style.overflow = bagOpen||searchOpen ? 'hidden' : '';
-    return ()=>{document.removeEventListener('keydown',onKey);document.body.style.overflow='';};
-  }, [bagOpen,searchOpen]);
-  useEffect(()=>{ if(!note) return; const t=setTimeout(()=>setNote(''),3200); return ()=>clearTimeout(t); },[note]);
+  const bagCount=Object.values(bag).reduce((n,i)=>n+i.qty,0);
+  const add=(item,qty=1)=>{ setBag(b=>({...b,[item.id]:{...item,qty:(b[item.id]?.qty||0)+qty}})); setNote(`${item.name} added to bag`); };
+  const addProduct=(p,qty=1)=>add({id:p.id,name:p.name,sub:`${p.catLabel} · ${priceLabel(p)}${p.sub?' · '+p.sub:''}`},qty);
+  const addLook=()=>{ setBag(b=>{const n={...b};LOOKS[look].items.forEach(id=>{if(!n[id]){const p=byId[id];n[id]={id,name:p.name,sub:`${p.catLabel} · Enquire for price`,qty:1};}});return n;}); setNote(`${LOOKS[look].name} added to bag`); };
+  const goLook=i=>setLook((i+LOOKS.length)%LOOKS.length);
+  const shopCat=key=>navigate(key==='soil'?'/soil-care':`/shop?cat=${key}`);
 
-  const shown = useMemo(()=>PLANTS.filter(p =>
-    (filter==='all'||p.cat===filter) &&
-    (p.name+' '+p.catLabel).toLowerCase().includes(query.trim().toLowerCase())),[filter,query]);
-  const searchResults = useMemo(()=> query.trim()
-    ? PLANTS.filter(p=>(p.name+' '+p.catLabel).toLowerCase().includes(query.trim().toLowerCase())) : PLANTS, [query]);
+  useEffect(()=>{ let visible=true,timer; const tick=()=>{timer=setTimeout(()=>{if(visible&&!pause.current.hero&&!overlayRef.current&&!document.hidden&&!reducedMotion())setHero(h=>(h+1)%HERO.length);tick();},6500);};
+    const io=new IntersectionObserver(e=>{visible=e[0].isIntersecting;},{threshold:.3}); if(heroRef.current)io.observe(heroRef.current); tick();
+    return ()=>{clearTimeout(timer);io.disconnect();}; },[route.path]);
+  useEffect(()=>{ let visible=false,timer; const tick=()=>{timer=setTimeout(()=>{if(visible&&!pause.current.look&&!overlayRef.current&&!document.hidden&&!reducedMotion())setLook(l=>(l+1)%LOOKS.length);tick();},8000);};
+    const io=new IntersectionObserver(e=>{visible=e[0].isIntersecting;},{threshold:.25}); if(lookRef.current)io.observe(lookRef.current); tick();
+    return ()=>{clearTimeout(timer);io.disconnect();}; },[route.path]);
+  useEffect(()=>{ const onKey=e=>{if(e.key==='Escape'){setBagOpen(false);setSearchOpen(false);setMenuOpen(false);}};
+    document.addEventListener('keydown',onKey); document.body.style.overflow=bagOpen||searchOpen?'hidden':'';
+    return ()=>{document.removeEventListener('keydown',onKey);document.body.style.overflow='';}; },[bagOpen,searchOpen]);
+  useEffect(()=>{ if(!note)return; const t=setTimeout(()=>setNote(''),3200); return ()=>clearTimeout(t); },[note]);
 
-  const copyManifest = async () => {
-    const lines = Object.values(bag).map(i=>`• ${i.name} (${i.sub}) × ${i.qty}`);
-    const text = `Hello VedicGrow team,\n\nEnquiry:\n${lines.length?lines.join('\n'):'• Please share current plant availability and prices'}\n\nPlease confirm availability, sizes and prices.\nThank you!`;
-    try { await navigator.clipboard.writeText(text); setCopied(true); setTimeout(()=>setCopied(false),2500); }
-    catch { setNote('Copy failed — call or email instead'); }
-  };
-  const swipe = (ref, fn) => ({
-    onPointerDown:e=>{ref.current=e.clientX;},
-    onPointerUp:e=>{ if(ref.current==null) return; const dx=e.clientX-ref.current; ref.current=null; if(Math.abs(dx)>48) fn(dx<0?1:-1); },
-  });
-  const cur = LOOKS[look];
+  const shown=useMemo(()=>PRODUCTS.filter(p=>(filter==='all'||p.cat===filter)&&(p.name+' '+p.catLabel).toLowerCase().includes(query.trim().toLowerCase())),[filter,query]);
+  const searchResults=useMemo(()=>query.trim()?PRODUCTS.filter(p=>(p.name+' '+p.catLabel).toLowerCase().includes(query.trim().toLowerCase())):PRODUCTS,[query]);
+  const copyManifest=async()=>{ const lines=Object.values(bag).map(i=>`• ${i.name} (${i.sub}) × ${i.qty}`);
+    const text=`Hello VedicGrow team,\n\nEnquiry:\n${lines.length?lines.join('\n'):'• Please share current plant availability and prices'}\n\nPlease confirm availability, sizes and prices.\nThank you!`;
+    try{await navigator.clipboard.writeText(text);setCopied(true);setTimeout(()=>setCopied(false),2500);}catch{setNote('Copy failed — call or email instead');} };
+  const swipe=(ref,fn)=>({onPointerDown:e=>{ref.current=e.clientX;},onPointerUp:e=>{if(ref.current==null)return;const dx=e.clientX-ref.current;ref.current=null;if(Math.abs(dx)>48)fn(dx<0?1:-1);}});
+  const cur=LOOKS[look];
+  const Link=({to,children,className,onClick,...rest})=>(
+    <a href={to} className={className} {...rest} onClick={e=>{e.preventDefault();onClick?.();navigate(to);}}>{children}</a>);
 
-  return (
-  <div className="site">
-    <a className="skip" href="#shop">Skip to shop</a>
-    <header className="nav">
-      <div className="nav-in">
-        <a className="brand" href="#top" aria-label="VedicGrow home">
-          <img src="assets/logo-original-320.webp" width="320" height="204" alt="VedicGrow — Adds Life" />
-        </a>
-        <nav className="nav-links" aria-label="Shop">
-          <a href="#shop">Shop</a><a href="#looks">Plants</a>
-          <a href="#categories">Categories</a><a href="#soil">Soil &amp; Care</a>
-        </nav>
-        <div className="nav-actions">
-          <button className="icon-btn" aria-label="Search plants" onClick={()=>setSearchOpen(true)}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-          </button>
-          <button className="icon-btn bag-btn" aria-label={`Open bag, ${bagCount} items`} onClick={()=>setBagOpen(true)}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M5.5 8h13l-1.1 12.5H6.6L5.5 8Z"/><path d="M8.8 10.5V6.8a3.2 3.2 0 0 1 6.4 0v3.7"/></svg>
-            {bagCount>0 && <span className="bag-n">{bagCount}</span>}
-          </button>
-          <button className="icon-btn menu-btn" aria-label={menuOpen?'Close menu':'Open menu'} aria-expanded={menuOpen} onClick={()=>setMenuOpen(o=>!o)}>{menuOpen?'✕':'☰'}</button>
+  const Card=({p,i=0,badge})=>(
+    <article className="card reveal" style={{'--d':`${(i%4)*60}ms`}}>
+      <Link to={`/product/${p.id}`} className="card-photo" aria-label={`View ${p.name}`}>
+        <img src={p.img} alt={p.alt} loading="lazy" decoding="async" />
+        {badge&&<span className="card-badge">{badge}</span>}
+      </Link>
+      <p className="tile-cat">{p.catLabel}</p>
+      <h3><Link to={`/product/${p.id}`}>{p.name}</Link></h3>
+      <p className="price">{priceLabel(p)}{p.sub?` · ${p.sub}`:''}</p>
+      <button className="add-btn" onClick={()=>addProduct(p)} aria-label={`Add ${p.name} to bag`}>{bag[p.id]?'In bag ✓':'Add to bag'}</button>
+    </article>);
+
+  const Lookbook=()=>(
+    <section className="looks" id="looks" ref={lookRef}
+      onMouseEnter={()=>pause.current.look=true} onMouseLeave={()=>pause.current.look=false}
+      onFocus={()=>pause.current.look=true} onBlur={()=>pause.current.look=false}>
+      <div className="wrap"><div className="look-grid">
+        <div className="stage reveal" role="region" aria-roledescription="carousel" aria-label="Curated looks" tabIndex="0"
+          onKeyDown={e=>{if(e.key==='ArrowLeft')goLook(look-1);if(e.key==='ArrowRight')goLook(look+1);}}
+          {...swipe(lookSwipe,d=>goLook(look+d))}>
+          {LOOKS.map((l,i)=>{const p=byId[l.hero];return(
+            <div key={l.name} className={`subject${i===look?' active':''}`} aria-hidden={i!==look}>
+              <img src={p.img} alt={i===look?p.alt:''} loading={i===0?'eager':'lazy'} decoding="async" draggable="false" />
+            </div>);})}
+          <Link to={`/product/${cur.hero}`} className="stage-tag">{byId[cur.hero].name} →</Link>
+          <div className="stage-bar">
+            <button aria-label="Previous look" onClick={()=>goLook(look-1)}>←</button>
+            <button aria-label="Next look" onClick={()=>goLook(look+1)}>→</button>
+          </div>
         </div>
-      </div>
-      {menuOpen && <nav className="mobile-menu" aria-label="Menu">
-        {[['#shop','Shop'],['#looks','Plants'],['#categories','Categories'],['#soil','Soil & Care'],['#about','About']].map(([h,l])=>(
-          <a key={h} href={h} onClick={()=>setMenuOpen(false)}>{l}</a>))}
-      </nav>}
-    </header>
+        <div className="look-panel reveal">
+          <p className="label light">Shop the look · Plants</p>
+          <div className="look-title-row"><h2 key={cur.name} className="look-name">{cur.name}</h2>
+            <p className="look-count">0{look+1}<span>/03</span></p></div>
+          <div className="thumb-strip" role="tablist" aria-label="Choose a look">
+            {LOOKS.map((l,i)=>(
+              <button key={l.name} role="tab" aria-selected={i===look} aria-label={l.name}
+                className={`thumb${i===look?' on':''}`} onClick={()=>goLook(i)}>
+                <span className="thumb-frame"><img src={byId[l.hero].img} alt="" loading="lazy" decoding="async" /></span>
+                <span>{l.name}</span>
+              </button>))}
+          </div>
+          <div className="look-tiles" key={cur.name+'-tiles'}>
+            {cur.items.map((id,i)=>{const p=byId[id];return(
+              <article className="tile" key={id} style={{'--d':`${i*70}ms`}}>
+                <Link to={`/product/${p.id}`} className="tile-photo" aria-label={`View ${p.name}`}><img src={p.img} alt={p.alt} loading="lazy" decoding="async" /></Link>
+                <div className="tile-copy"><p className="tile-cat">{p.catLabel}</p>
+                  <h4><Link to={`/product/${p.id}`}>{p.name}</Link></h4><p className="price">Enquire for price</p></div>
+                <button className="add-btn small" onClick={()=>addProduct(p)} aria-label={`Add ${p.name} to bag`}>{bag[p.id]?'In bag ✓':'Add'}</button>
+              </article>);})}
+          </div>
+          <button className="cta wide terra" onClick={addLook}>Add all 3 to bag</button>
+          <p className="micro light">Client photographs · full silhouette · price on enquiry</p>
+        </div>
+      </div></div>
+    </section>);
 
+  const CategorySection=()=>(
+    <section className="categories" id="categories"><div className="wrap">
+      <div className="sec-head reveal"><div><p className="label">Shop by category</p><h2>Start with a <em>form</em></h2></div>
+        <Link to="/collections" className="ghost">All collections →</Link></div>
+      <div className="cat-grid">
+        {CATS.slice(1).map((c,i)=>(
+          <button key={c.key} className="cat-card reveal" style={{'--d':`${i*60}ms`}} onClick={()=>shopCat(c.key)}>
+            <span className="cat-card-photo"><img src={c.img} alt="" loading="lazy" decoding="async" /></span>
+            <span className="cat-card-copy"><b>{c.label}</b><small>{c.blurb}</small><em>Shop →</em></span>
+          </button>))}
+      </div>
+    </div></section>);
+
+  const Module=({label,title,note,items,badge,className=''})=>(
+    <section className={`module ${className}`}><div className="wrap">
+      <div className="sec-head reveal"><div><p className="label">{label}</p><h2>{title}</h2><p className="micro">{note}</p></div>
+        <Link to="/shop" className="ghost">Shop all →</Link></div>
+      <div className="grid">{items.map((p,i)=><Card key={p.id} p={p} i={i} badge={badge} />)}</div>
+    </div></section>);
+
+  const AboutBlock=()=>(
+    <section className="about" id="about"><div className="wrap about-grid">
+      <figure className="about-photo reveal">
+        <img src="/assets/hero-bonsai-desktop.webp" alt="Illustrative photograph of a bonsai in a sunlit interior" loading="lazy" decoding="async" />
+        <figcaption>Illustrative imagery · actual plants in shop</figcaption>
+      </figure>
+      <div className="about-copy reveal">
+        <img className="about-logo" src="/assets/logo-original-320.webp" width="320" height="204" alt="VedicGrow — Adds Life" loading="lazy" />
+        <p className="label light">Our story</p>
+        <h2>Living sculpture, <em>based at Delhi.</em></h2>
+        <p>VedicGrow by Eeshanvi India Enterprises, est. 2022 — specimen plants alongside a listed soil &amp; care range on vedicgrow.com. ISO 9001:2015 as stated there.</p>
+        <p>Every plant photograph in the shop is the client's own. Species, sizes, stock and plant prices are owner-to-confirm, so enquiry comes before ordering.</p>
+        <div className="about-actions"><Link to="/about" className="cta">About VedicGrow</Link>
+          <a className="ghost" href="tel:+919817950030">Call +91 98179 50030</a></div>
+      </div>
+    </div></section>);
+
+  const Home=()=>(
     <main id="top">
       <section className="hero" ref={heroRef} aria-roledescription="carousel" aria-label="Featured collections"
         onMouseEnter={()=>pause.current.hero=true} onMouseLeave={()=>pause.current.hero=false}
@@ -161,221 +218,255 @@ export default function App() {
         {...swipe(heroSwipe,d=>setHero(h=>(h+d+HERO.length)%HERO.length))}>
         {HERO.map((s,i)=>(
           <article key={s.img} className={`hero-slide${i===hero?' on':''}`} aria-hidden={i!==hero}>
-            <picture>
-              <source media="(max-width:700px)" srcSet={`assets/${s.img}-mobile.webp`} />
-              <img src={`assets/${s.img}-desktop.webp`} alt={s.alt} width="1800" height="771"
-                   fetchPriority={i===0?'high':'low'} loading={i===0?'eager':'lazy'} decoding="async" draggable="false" />
-            </picture>
-            <div className="hero-copy">
-              <p className="eyebrow">{s.eyebrow}</p>
-              {i===0 ? <h1>{s.title}</h1> : <p className="hero-title">{s.title}</p>}
+            <picture><source media="(max-width:700px)" srcSet={`/assets/${s.img}-mobile.webp`} />
+              <img src={`/assets/${s.img}-desktop.webp`} alt={s.alt} width="1800" height="771"
+                fetchPriority={i===0?'high':'low'} loading={i===0?'eager':'lazy'} decoding="async" draggable="false" /></picture>
+            <div className="hero-copy"><p className="eyebrow">{s.eyebrow}</p>
+              {i===0?<h1>{s.title}</h1>:<p className="hero-title">{s.title}</p>}
               <p className="hero-line">{s.line}</p>
-              <a className="cta" href="#shop" tabIndex={i===hero?0:-1}
-                 onClick={()=>goLook(s.look)}>Shop plants <span aria-hidden="true">→</span></a>
+              <Link to="/shop" className="cta" tabIndex={i===hero?0:-1} onClick={()=>goLook(s.look)}>Shop plants <span aria-hidden="true">→</span></Link>
             </div>
           </article>))}
         <p className="hero-note">Illustrative imagery · actual plants below</p>
         <div className="hero-controls">
           <button aria-label="Previous slide" onClick={()=>setHero(h=>(h-1+HERO.length)%HERO.length)}>←</button>
           <div className="dots">{HERO.map((s,i)=>(
-            <button key={s.img} className={i===hero?'on':''} aria-label={`Slide ${i+1}`} aria-current={i===hero} onClick={()=>setHero(i)}><i/></button>))}
-          </div>
+            <button key={s.img} className={i===hero?'on':''} aria-label={`Slide ${i+1}`} aria-current={i===hero} onClick={()=>setHero(i)}><i/></button>))}</div>
           <button aria-label="Next slide" onClick={()=>setHero(h=>(h+1)%HERO.length)}>→</button>
         </div>
       </section>
-
-      <nav className="cat-strip" id="categories" aria-label="Shop by category">
+      <nav className="cat-strip" aria-label="Shop by category">
         {CATS.map(c=>(
           <button key={c.key} className="cat-chip" onClick={()=>shopCat(c.key)}>
-            <span className="cat-thumb"><img src={c.img} alt="" loading="lazy" decoding="async" /></span>
-            <span>{c.label}</span>
+            <span className="cat-thumb"><img src={c.img} alt="" loading="lazy" decoding="async" /></span><span>{c.label}</span>
           </button>))}
       </nav>
+      <CategorySection/>
+      <Lookbook/>
+      <Module label="Bestsellers · prototype curation" title={<>Most <em>wanted</em></>}
+        note="Curated placeholder selection — bestseller status owner-to-confirm."
+        items={[byId['topiary-tower'],byId['bonsai-bowl'],byId['spiral-woven'],byId['vermicompost']]} badge="Curated" />
+      <section className="module arrivals"><div className="wrap">
+        <div className="sec-head reveal"><div><p className="label">New arrivals · prototype</p><h2>Fresh to the <em>shop</em></h2>
+          <p className="micro">Arrival dates owner-to-confirm — no launch dates claimed.</p></div>
+          <Link to="/shop" className="ghost">Shop all →</Link></div>
+        <div className="rail">{[byId['hanging-jade'],byId['cloud-bonsai'],byId['woven-lattice'],byId['potting'],byId['tools']]
+          .map((p,i)=><Card key={p.id} p={p} i={i} badge="Prototype" />)}</div>
+      </div></section>
+      <Module label="Shop plants" title={<>Featured <em>picks</em></>}
+        note="Client photographs · enquire for plant prices."
+        items={PLANTS.slice(0,4)} className="featured" />
+      <section className="soil-teaser"><div className="wrap soil-teaser-in reveal">
+        <div><p className="label">Soil &amp; Care</p><h2>Feed the <em>sculpture</em></h2>
+          <p className="micro">Listed prices from vedicgrow.com — confirm before ordering.</p></div>
+        <div className="soil-teaser-list">{SOIL.map(s=>(
+          <Link key={s.id} to={`/product/${s.id}`}><span>{s.name}</span><b>{s.price}</b></Link>))}</div>
+        <Link to="/soil-care" className="cta">Shop Soil &amp; Care</Link>
+      </div></section>
+      <AboutBlock/>
+    </main>);
 
-      <section className="looks" id="looks" ref={lookRef}
-        onMouseEnter={()=>pause.current.look=true} onMouseLeave={()=>pause.current.look=false}
-        onFocus={()=>pause.current.look=true} onBlur={()=>pause.current.look=false}>
-        <div className="wrap">
-          <div className="look-grid">
-            <div className="stage reveal" role="region" aria-roledescription="carousel" aria-label="Curated looks"
-                 tabIndex="0" onKeyDown={e=>{if(e.key==='ArrowLeft')goLook(look-1);if(e.key==='ArrowRight')goLook(look+1);}}
-                 {...swipe(lookSwipe,d=>goLook(look+d))}>
-              {LOOKS.map((l,i)=>{
-                const p=byId[l.hero];
-                return <div key={l.name} className={`subject${i===look?' active':''}`} aria-hidden={i!==look}>
-                  <img src={p.img} alt={i===look?p.alt:''} loading={i===0?'eager':'lazy'} decoding="async" draggable="false" />
-                </div>;
-              })}
-              <p className="stage-tag">{byId[cur.hero].name}</p>
-              <div className="stage-bar">
-                <button aria-label="Previous look" onClick={()=>goLook(look-1)}>←</button>
-                <button aria-label="Next look" onClick={()=>goLook(look+1)}>→</button>
-              </div>
-            </div>
-            <div className="look-panel reveal">
-              <p className="label light">Shop the look</p>
-              <div className="look-title-row">
-                <h2 key={cur.name} className="look-name">{cur.name}</h2>
-                <p className="look-count">0{look+1}<span>/03</span></p>
-              </div>
-              <div className="thumb-strip" role="tablist" aria-label="Choose a look">
-                {LOOKS.map((l,i)=>(
-                  <button key={l.name} role="tab" aria-selected={i===look} aria-label={l.name}
-                    className={`thumb${i===look?' on':''}`} onClick={()=>goLook(i)}>
-                    <img src={byId[l.hero].img} alt="" loading="lazy" decoding="async" />
-                    <span>{l.name}</span>
-                  </button>))}
-              </div>
-              <div className="look-tiles" key={cur.name+'-tiles'}>
-                {cur.items.map((id,i)=>{ const p=byId[id]; return (
-                  <article className="tile" key={id} style={{'--d':`${i*70}ms`}}>
-                    <div className="tile-photo"><img src={p.img} alt={p.alt} loading="lazy" decoding="async" /></div>
-                    <div className="tile-copy">
-                      <p className="tile-cat">{p.catLabel}</p>
-                      <h4>{p.name}</h4>
-                      <p className="price">Enquire for price</p>
-                    </div>
-                    <button className="add-btn small" onClick={()=>addPlant(p)} aria-label={`Add ${p.name} to bag`}>
-                      {bag[p.id]?'In bag ✓':'Add'}
-                    </button>
-                  </article>);})}
-              </div>
-              <button className="cta wide terra" onClick={addLook}>Add all 3 to bag</button>
-              <p className="micro light">Client photographs · price on enquiry</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="shop" id="shop">
-        <div className="wrap">
-          <div className="sec-head reveal">
-            <div><p className="label">Shop plants</p><h2>Featured <em>picks</em></h2></div>
-            <label className="search-box">
-              <span className="sr">Search plants</span>
-              <input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search plants…" type="search" />
-            </label>
-          </div>
-          <div className="filters reveal" role="tablist" aria-label="Filter plants">
-            {CATS.filter(c=>c.key!=='soil').map(c=>(
-              <button key={c.key} role="tab" aria-selected={filter===c.key}
-                className={filter===c.key?'on':''} onClick={()=>setFilter(c.key)}>{c.label}</button>))}
-          </div>
-          <div className="grid">
-            {shown.map((p,i)=>(
-              <article className="card reveal" key={p.id} style={{'--d':`${(i%4)*60}ms`}}>
-                <div className="card-photo"><img src={p.img} alt={p.alt} loading="lazy" decoding="async" /></div>
-                <p className="tile-cat">{p.catLabel}</p>
-                <h3>{p.name}</h3>
-                <p className="price">Enquire for price</p>
-                <button className="add-btn" onClick={()=>addPlant(p)} aria-label={`Add ${p.name} to bag`}>
-                  {bag[p.id]?'In bag ✓':'Add to bag'}
-                </button>
-              </article>))}
-            {!shown.length && <p className="empty">No plants match. <button onClick={()=>{setQuery('');setFilter('all');}}>Show all</button></p>}
-          </div>
-        </div>
-      </section>
-
-      <section className="soil" id="soil">
-        <div className="wrap soil-grid">
-          <figure className="soil-photo reveal">
-            <img src="assets/vermicompost-1000.webp" alt="Cupped hands holding dark vermicompost" loading="lazy" decoding="async" />
-          </figure>
-          <div className="reveal">
-            <p className="label">Soil &amp; Care</p>
-            <h2>Listed on <em>vedicgrow.com</em></h2>
-            <ul className="soil-list">
-              {SOIL.map(s=>(
-                <li key={s.id}>
-                  <div><b>{s.name}</b><small>{s.sub}</small></div>
-                  <span className="soil-price">{s.price}</span>
-                  <button className="mini-add" aria-label={`Add ${s.name} to bag`} onClick={()=>add({id:s.id,name:s.name,sub:`${s.sub} · ${s.price}`})}>
-                    {bag[s.id]?'✓':'+'}
-                  </button>
-                </li>))}
-            </ul>
-            <p className="micro">Confirm price &amp; stock before ordering · <a href="https://vedicgrow.com/shop/" target="_blank" rel="noopener">Official shop ↗</a></p>
-          </div>
-        </div>
-      </section>
-
-      <section className="about" id="about">
-        <div className="wrap about-in reveal">
-          <img className="about-logo" src="assets/logo-original-320.webp" width="320" height="204" alt="VedicGrow — Adds Life" loading="lazy" />
-          <div>
-            <h2>Living sculpture, <em>based at Delhi.</em></h2>
-            <p>VedicGrow by Eeshanvi India Enterprises, est. 2022 · ISO 9001:2015 as stated on vedicgrow.com.</p>
-            <p className="micro">Plant species, sizes, stock &amp; prices owner-to-confirm.</p>
-          </div>
-          <div className="about-actions">
-            <a className="cta" href="#shop">Shop plants</a>
-            <a className="ghost" href="tel:+919817950030">Call +91 98179 50030</a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <div className="wrap foot-in">
-        <div>
-          <p className="foot-brand">VedicGrow</p>
-          <p>Based at Delhi · Postal: 260/30, Sainik Nagar, Bahadurgarh, Jhajjar-124507, Haryana</p>
-          <p><a href="tel:+919817950030">+91 98179 50030</a> · <a href="mailto:info@vedicgrow.com">info@vedicgrow.com</a></p>
-        </div>
-        <nav aria-label="Footer">
-          <a href="#shop">Shop</a><a href="#looks">Plants</a><a href="#categories">Categories</a>
-          <a href="#soil">Soil &amp; Care</a><a href="#about">About</a>
-          <a href="https://vedicgrow.com/shop/" target="_blank" rel="noopener">Official shop ↗</a>
-        </nav>
+  const ShopPage=()=>(
+    <main className="page"><div className="wrap">
+      <p className="crumbs"><Link to="/">Home</Link> / Shop</p>
+      <div className="sec-head reveal"><div><p className="label">Shop</p><h1 className="page-title">All <em>plants</em> &amp; care</h1>
+        <p className="micro">{shown.length} item{shown.length===1?'':'s'} · plant prices on enquiry · soil prices as listed</p></div>
+        <label className="search-box"><span className="sr">Search products</span>
+          <input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search plants…" type="search" /></label></div>
+      <div className="filters reveal" role="tablist" aria-label="Filter products">
+        {CATS.map(c=>(
+          <button key={c.key} role="tab" aria-selected={filter===c.key} className={filter===c.key?'on':''}
+            onClick={()=>{setFilter(c.key);navigate(`/shop?cat=${c.key}`,true);}}>{c.label}</button>))}
       </div>
-      <p className="wrap foot-small">© {new Date().getFullYear()} VedicGrow · Eeshanvi India Enterprises · Enquiry only — nothing is sent from this page.</p>
+      <div className="grid">
+        {shown.map((p,i)=><Card key={p.id} p={p} i={i} />)}
+        {!shown.length&&<p className="empty">No products match. <button onClick={()=>{setQuery('');setFilter('all');}}>Show all</button></p>}
+      </div>
+    </div></main>);
+
+  const CollectionsPage=()=>(
+    <main className="page"><div className="wrap">
+      <p className="crumbs"><Link to="/">Home</Link> / Collections</p>
+      <div className="sec-head reveal"><div><p className="label">Plants · Collections</p>
+        <h1 className="page-title">Shop by <em>form</em></h1></div></div>
+      <div className="collection-grid">
+        {CATS.slice(1).map((c,i)=>(
+          <article key={c.key} className="collection-card reveal" style={{'--d':`${i*60}ms`}}>
+            <button className="collection-photo" onClick={()=>shopCat(c.key)} aria-label={`Shop ${c.label}`}>
+              <img src={c.img} alt="" loading="lazy" decoding="async" /></button>
+            <h2>{c.label}</h2><p>{c.blurb}</p>
+            <p className="micro">{PRODUCTS.filter(p=>p.cat===c.key).length} photographed / listed item(s)</p>
+            <button className="cta" onClick={()=>shopCat(c.key)}>Shop {c.label}</button>
+          </article>))}
+      </div>
+      <Lookbook/>
+    </div></main>);
+
+  const SoilPage=()=>(
+    <main className="page"><div className="wrap">
+      <p className="crumbs"><Link to="/">Home</Link> / Soil &amp; Care</p>
+      <div className="soil-hero reveal">
+        <figure><img src="/assets/vermicompost-1000.webp" alt="Cupped hands holding dark vermicompost" /></figure>
+        <div><p className="label">Soil &amp; Care</p><h1 className="page-title">Listed on <em>vedicgrow.com</em></h1>
+          <p>Prices below are as listed on the official shop when checked. Confirm price and stock before ordering.</p>
+          <a className="ghost" href="https://vedicgrow.com/shop/" target="_blank" rel="noopener">Official shop ↗</a></div>
+      </div>
+      <div className="grid">{SOIL.map((p,i)=><Card key={p.id} p={p} i={i} />)}</div>
+      <p className="micro">Some product photographs are illustrative placeholders until owner-supplied photos are confirmed.</p>
+    </div></main>);
+
+  const AboutPage=()=>(
+    <main className="page"><div className="wrap">
+      <p className="crumbs"><Link to="/">Home</Link> / About</p>
+      <div className="about-page-grid">
+        <figure className="about-photo reveal"><img src="/assets/hero-topiary-desktop.webp" alt="Illustrative photograph of a sculptural topiary in a sunlit interior" />
+          <figcaption>Illustrative imagery · actual plants in shop</figcaption></figure>
+        <div className="reveal"><p className="label">About VedicGrow</p>
+          <h1 className="page-title">Living sculpture, <em>based at Delhi.</em></h1>
+          <p>VedicGrow is by Eeshanvi India Enterprises, est. 2022. The brand pairs specimen plants — topiary, bonsai, woven and hanging forms — with a soil &amp; care range listed on vedicgrow.com.</p>
+          <p>ISO 9001:2015 is as stated on vedicgrow.com. Plant species, sizes, stock and prices are owner-to-confirm; that is why plants are enquiry-first here.</p>
+          <ul className="fact-list">
+            <li><b>Based at</b><span>Delhi</span></li>
+            <li><b>Postal</b><span>260/30, Sainik Nagar, Bahadurgarh, Jhajjar-124507, Haryana</span></li>
+            <li><b>Phone</b><span><a href="tel:+919817950030">+91 98179 50030</a></span></li>
+            <li><b>Email</b><span><a href="mailto:info@vedicgrow.com">info@vedicgrow.com</a></span></li>
+            <li><b>Hours / WhatsApp</b><span>Owner-to-confirm</span></li>
+          </ul>
+          <div className="about-actions"><Link to="/shop" className="cta">Shop plants</Link>
+            <Link to="/collections" className="ghost">Collections</Link></div>
+        </div>
+      </div>
+      <div className="grid about-plants">{PLANTS.slice(0,4).map((p,i)=><Card key={p.id} p={p} i={i} />)}</div>
+    </div></main>);
+
+  const ProductPage=({id})=>{
+    const p=byId[id]; const [qty,setQty]=useState(1);
+    if(!p) return <main className="page"><div className="wrap"><h1 className="page-title">Product not found</h1>
+      <p className="micro">It may have moved.</p><Link to="/shop" className="cta">Shop all</Link></div></main>;
+    const related=PRODUCTS.filter(x=>x.id!==p.id&&(x.cat===p.cat||x.type===p.type)).slice(0,4);
+    return <main className="page"><div className="wrap">
+      <p className="crumbs"><Link to="/">Home</Link> / <Link to="/shop">Shop</Link> / {p.name}</p>
+      <div className="detail-grid">
+        <figure className="detail-photo reveal"><img src={p.img} alt={p.alt} />
+          {p.imageNote&&<figcaption>{p.imageNote}</figcaption>}</figure>
+        <div className="detail-copy reveal">
+          <p className="label">{p.catLabel}</p><h1 className="page-title">{p.name}</h1>
+          <p className="detail-price">{priceLabel(p)}{p.sub?` · ${p.sub}`:''}</p>
+          <p>{p.type==='plant'
+            ? 'Client photograph, shown full-silhouette. Species, size, pot, stock and price are owner-to-confirm — add to bag and enquire.'
+            : 'As listed on vedicgrow.com when checked. Confirm price and stock before ordering.'}</p>
+          <div className="detail-actions">
+            <div className="qty big"><button aria-label="Decrease quantity" onClick={()=>setQty(q=>Math.max(1,q-1))}>−</button>
+              <output>{qty}</output><button aria-label="Increase quantity" onClick={()=>setQty(q=>q+1)}>+</button></div>
+            <button className="cta terra" onClick={()=>addProduct(p,qty)}>Add to bag</button>
+            <button className="ghost" onClick={()=>{addProduct(p,qty);setBagOpen(true);}}>Enquire now</button>
+          </div>
+          <ul className="fact-list">
+            <li><b>Availability</b><span>Owner-to-confirm</span></li>
+            <li><b>{p.type==='plant'?'Species / size':'Pack'}</b><span>{p.sub||'Owner-to-confirm'}</span></li>
+            <li><b>Delivery</b><span>Confirm with VedicGrow before ordering</span></li>
+          </ul>
+        </div>
+      </div>
+      <div className="sec-head"><div><p className="label">You may also like</p><h2>More <em>{p.catLabel.toLowerCase()}</em></h2></div></div>
+      <div className="grid">{related.map((r,i)=><Card key={r.id} p={r} i={i} />)}</div>
+    </div></main>;
+  };
+
+  const navItems=[['/','Home'],['/shop','Shop'],['/collections','Plants'],['/soil-care','Soil & Care'],['/about','About']];
+  const isActive=to=>to==='/'?route.path==='/':route.path.startsWith(to);
+
+  return (
+  <div className="site">
+    <a className="skip" href="#main">Skip to content</a>
+    <header className="nav"><div className="nav-in">
+      <Link to="/" className="brand" aria-label="VedicGrow home">
+        <img src="/assets/logo-original-320.webp" width="320" height="204" alt="VedicGrow — Adds Life" /></Link>
+      <nav className="nav-links" aria-label="Shop">
+        {navItems.map(([to,l])=><Link key={to} to={to} className={isActive(to)?'active':''} aria-current={isActive(to)?'page':undefined}>{l}</Link>)}
+      </nav>
+      <div className="nav-actions">
+        <button className="icon-btn" aria-label="Search products" onClick={()=>setSearchOpen(true)}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
+        <button className="icon-btn bag-btn" aria-label={`Open bag, ${bagCount} items`} onClick={()=>setBagOpen(true)}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M5.5 8h13l-1.1 12.5H6.6L5.5 8Z"/><path d="M8.8 10.5V6.8a3.2 3.2 0 0 1 6.4 0v3.7"/></svg>
+          {bagCount>0&&<span className="bag-n">{bagCount}</span>}</button>
+        <button className="icon-btn menu-btn" aria-label={menuOpen?'Close menu':'Open menu'} aria-expanded={menuOpen} onClick={()=>setMenuOpen(o=>!o)}>{menuOpen?'✕':'☰'}</button>
+      </div>
+    </div>
+    {menuOpen&&<nav className="mobile-menu" aria-label="Menu">
+      {navItems.map(([to,l])=><Link key={to} to={to}>{l}</Link>)}</nav>}
+    </header>
+
+    <div id="main">
+      {route.path==='/'&&<Home/>}
+      {route.path==='/shop'&&<ShopPage/>}
+      {route.path==='/collections'&&<CollectionsPage/>}
+      {route.path==='/soil-care'&&<SoilPage/>}
+      {route.path==='/about'&&<AboutPage/>}
+      {route.path.startsWith('/product/')&&<ProductPage id={route.path.split('/')[2]} />}
+      {!['/','/shop','/collections','/soil-care','/about'].includes(route.path)&&!route.path.startsWith('/product/')&&(
+        <main className="page"><div className="wrap"><h1 className="page-title">Page not found</h1>
+          <Link to="/" className="cta">Go home</Link></div></main>)}
+    </div>
+
+    <footer><div className="wrap foot-grid">
+      <div><p className="foot-brand">VedicGrow</p>
+        <p>Based at Delhi · Postal: 260/30, Sainik Nagar, Bahadurgarh, Jhajjar-124507, Haryana</p>
+        <p><a href="tel:+919817950030">+91 98179 50030</a> · <a href="mailto:info@vedicgrow.com">info@vedicgrow.com</a></p></div>
+      <nav aria-label="Shop"><b>Shop</b>
+        <Link to="/shop">All plants</Link><Link to="/collections">Collections</Link>
+        <Link to="/soil-care">Soil &amp; Care</Link>
+        <a href="https://vedicgrow.com/shop/" target="_blank" rel="noopener">Official shop ↗</a></nav>
+      <nav aria-label="Categories"><b>Categories</b>
+        {CATS.slice(1,5).map(c=><button key={c.key} className="foot-link" onClick={()=>shopCat(c.key)}>{c.label}</button>)}</nav>
+      <nav aria-label="Help"><b>Enquiry</b>
+        <button className="foot-link" onClick={()=>setBagOpen(true)}>Your bag ({bagCount})</button>
+        <Link to="/about">About</Link><a href="tel:+919817950030">Call us</a>
+        <a href="mailto:info@vedicgrow.com">Email us</a></nav>
+    </div>
+    <p className="wrap foot-small">© {new Date().getFullYear()} VedicGrow · Eeshanvi India Enterprises · Prototype enquiry store — nothing is sent or charged here. Plant prices, stock and sizes owner-to-confirm.</p>
     </footer>
 
-    {searchOpen && <div className="overlay" role="dialog" aria-modal="true" aria-label="Search plants" onClick={()=>setSearchOpen(false)}>
+    {searchOpen&&<div className="overlay" role="dialog" aria-modal="true" aria-label="Search products" onClick={()=>setSearchOpen(false)}>
       <div className="search-panel" onClick={e=>e.stopPropagation()}>
         <div className="search-row">
-          <input autoFocus value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search plants…" type="search" aria-label="Search plants" />
-          <button className="icon-btn" aria-label="Close search" onClick={()=>setSearchOpen(false)}>✕</button>
-        </div>
+          <input autoFocus value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search plants & care…" type="search" aria-label="Search products" />
+          <button className="icon-btn" aria-label="Close search" onClick={()=>setSearchOpen(false)}>✕</button></div>
         <div className="search-results">
           {searchResults.map(p=>(
             <div className="search-item" key={p.id}>
-              <img src={p.img} alt="" />
-              <div><b>{p.name}</b><small>{p.catLabel} · Enquire for price</small></div>
-              <button className="add-btn small" onClick={()=>addPlant(p)}>Add</button>
+              <Link to={`/product/${p.id}`} className="search-thumb"><img src={p.img} alt="" /></Link>
+              <div><b><Link to={`/product/${p.id}`}>{p.name}</Link></b><small>{p.catLabel} · {priceLabel(p)}</small></div>
+              <button className="add-btn small" onClick={()=>addProduct(p)}>Add</button>
             </div>))}
-          {!searchResults.length && <p className="empty">No matches.</p>}
+          {!searchResults.length&&<p className="empty">No matches.</p>}
         </div>
-      </div>
-    </div>}
+        <button className="cta wide" onClick={()=>navigate(`/shop?q=${encodeURIComponent(query)}`)}>See all results</button>
+      </div></div>}
 
-    {bagOpen && <div className="scrim" onClick={()=>setBagOpen(false)} />}
+    {bagOpen&&<div className="scrim" onClick={()=>setBagOpen(false)} />}
     <aside className={`drawer${bagOpen?' open':''}`} role="dialog" aria-modal="true" aria-label="Your bag" aria-hidden={!bagOpen} inert={!bagOpen}>
-      <div className="drawer-head">
-        <div><h3>Your bag</h3><small>Enquiry · prices &amp; stock to confirm</small></div>
-        <button className="icon-btn" aria-label="Close bag" onClick={()=>setBagOpen(false)}>✕</button>
-      </div>
+      <div className="drawer-head"><div><h3>Your bag</h3><small>Enquiry · prices &amp; stock to confirm</small></div>
+        <button className="icon-btn" aria-label="Close bag" onClick={()=>setBagOpen(false)}>✕</button></div>
       <div className="drawer-body">
-        {!Object.keys(bag).length && <p className="empty">Your bag is empty.<br/><a href="#shop" onClick={()=>setBagOpen(false)}>Shop plants →</a></p>}
+        {!Object.keys(bag).length&&<p className="empty">Your bag is empty.<br/><Link to="/shop" onClick={()=>setBagOpen(false)}>Shop plants →</Link></p>}
         {Object.values(bag).map(i=>(
           <div className="bag-line" key={i.id}>
+            {byId[i.id]&&<Link to={`/product/${i.id}`} className="bag-thumb" onClick={()=>setBagOpen(false)}><img src={byId[i.id].img} alt="" /></Link>}
             <div><b>{i.name}</b><small>{i.sub}</small></div>
             <div className="qty">
               <button aria-label={`Decrease ${i.name}`} onClick={()=>setBag(b=>{const q=b[i.id].qty-1;const n={...b};if(q<1)delete n[i.id];else n[i.id]={...b[i.id],qty:q};return n;})}>−</button>
               <output>{i.qty}</output>
               <button aria-label={`Increase ${i.name}`} onClick={()=>add(i)}>+</button>
-            </div>
-          </div>))}
+            </div></div>))}
       </div>
       <div className="drawer-foot">
         <button className="cta wide" onClick={copyManifest}>{copied?'Copied ✓':'Copy enquiry'}</button>
-        <div className="drawer-links">
-          <a href="tel:+919817950030">Call</a><a href="mailto:info@vedicgrow.com">Email</a>
-        </div>
+        <div className="drawer-links"><a href="tel:+919817950030">Call</a><a href="mailto:info@vedicgrow.com">Email</a></div>
         <p className="micro">Nothing is sent here. Copy, then call or email.</p>
       </div>
     </aside>
-    {note && <div className="toast" role="status">{note}<button aria-label="Dismiss" onClick={()=>setNote('')}>✕</button></div>}
+    {note&&<div className="toast" role="status">{note}<button aria-label="Dismiss" onClick={()=>setNote('')}>✕</button></div>}
   </div>);
 }

@@ -1,9 +1,11 @@
 # Vedic Grow
 
-VedicGrow premium e-commerce homepage — React + Vite + Tailwind CSS.
-Compact shop-first storefront: photographic hero carousel, category
-shortcuts, Living Sculpture shop-the-look, featured plant picks with
-search/filter, listed Soil & Care range, short About, enquiry bag.
+VedicGrow premium multi-page e-commerce prototype — React + Vite + Tailwind.
+Routes: Home, Shop (filters/search), Collections, About, Soil & Care and
+product detail pages (SPA routing + Vercel rewrites, deep links survive
+refresh). Homepage: photographic hero, shop-by-category, Living Sculpture
+shop-the-look, Bestsellers / New Arrivals prototype modules (labelled
+owner-to-confirm), featured picks, soil teaser, photo-led About, enquiry bag.
 
 Hero campaign imagery is illustrative (generated), labelled on-page;
 product photographs are client-provided. Plant names are descriptive
