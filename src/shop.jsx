@@ -62,6 +62,8 @@ export default function App() {
   const [copied, setCopied] = useState(false);
   const heroRef = useRef(null), lookRef = useRef(null);
   const pause = useRef({ hero:false, look:false });
+  const overlayRef = useRef(false);
+  overlayRef.current = bagOpen || searchOpen || menuOpen;
   const heroSwipe = useRef(null), lookSwipe = useRef(null);
   useReveal(filter + query);
 
@@ -85,14 +87,14 @@ export default function App() {
 
   useEffect(() => {
     let visible=true, timer;
-    const tick=()=>{ timer=setTimeout(()=>{ if(visible&&!pause.current.hero&&!document.hidden&&!reducedMotion()) setHero(h=>(h+1)%HERO.length); tick(); },6500); };
+    const tick=()=>{ timer=setTimeout(()=>{ if(visible&&!pause.current.hero&&!overlayRef.current&&!document.hidden&&!reducedMotion()) setHero(h=>(h+1)%HERO.length); tick(); },6500); };
     const io=new IntersectionObserver(e=>{visible=e[0].isIntersecting;},{threshold:.3});
     if(heroRef.current) io.observe(heroRef.current);
     tick(); return ()=>{clearTimeout(timer);io.disconnect();};
   }, []);
   useEffect(() => {
     let visible=false, timer;
-    const tick=()=>{ timer=setTimeout(()=>{ if(visible&&!pause.current.look&&!document.hidden&&!reducedMotion()) setLook(l=>(l+1)%LOOKS.length); tick(); },8000); };
+    const tick=()=>{ timer=setTimeout(()=>{ if(visible&&!pause.current.look&&!overlayRef.current&&!document.hidden&&!reducedMotion()) setLook(l=>(l+1)%LOOKS.length); tick(); },8000); };
     const io=new IntersectionObserver(e=>{visible=e[0].isIntersecting;},{threshold:.25});
     if(lookRef.current) io.observe(lookRef.current);
     tick(); return ()=>{clearTimeout(timer);io.disconnect();};
@@ -194,48 +196,52 @@ export default function App() {
         onMouseEnter={()=>pause.current.look=true} onMouseLeave={()=>pause.current.look=false}
         onFocus={()=>pause.current.look=true} onBlur={()=>pause.current.look=false}>
         <div className="wrap">
-          <div className="sec-head reveal">
-            <div><p className="label">Shop the look</p><h2>Living <em>Sculpture</em></h2></div>
-            <p className="look-count">Look 0{look+1} / 03</p>
-          </div>
           <div className="look-grid">
             <div className="stage reveal" role="region" aria-roledescription="carousel" aria-label="Curated looks"
                  tabIndex="0" onKeyDown={e=>{if(e.key==='ArrowLeft')goLook(look-1);if(e.key==='ArrowRight')goLook(look+1);}}
                  {...swipe(lookSwipe,d=>goLook(look+d))}>
               {LOOKS.map((l,i)=>{
-                const rel=(i-look+LOOKS.length)%LOOKS.length;
-                const pos=rel===0?'active':rel===1?'next':'prev';
                 const p=byId[l.hero];
-                return <button key={l.name} type="button" className={`subject ${pos}`}
-                  aria-label={rel===0?l.name:`Show ${l.name}`} aria-hidden={rel!==0} tabIndex={rel===0?0:-1}
-                  onClick={()=>rel!==0&&goLook(i)}>
-                  <img src={p.img} alt={p.alt} loading={i===0?'eager':'lazy'} decoding="async" draggable="false" />
-                </button>;
+                return <div key={l.name} className={`subject${i===look?' active':''}`} aria-hidden={i!==look}>
+                  <img src={p.img} alt={i===look?p.alt:''} loading={i===0?'eager':'lazy'} decoding="async" draggable="false" />
+                </div>;
               })}
+              <p className="stage-tag">{byId[cur.hero].name}</p>
               <div className="stage-bar">
                 <button aria-label="Previous look" onClick={()=>goLook(look-1)}>←</button>
-                <div className="dots dark">{LOOKS.map((l,i)=>(
-                  <button key={l.name} className={i===look?'on':''} aria-label={l.name} aria-current={i===look} onClick={()=>goLook(i)}><i/></button>))}
-                </div>
                 <button aria-label="Next look" onClick={()=>goLook(look+1)}>→</button>
               </div>
             </div>
             <div className="look-panel reveal">
-              <h3 key={cur.name} className="look-name">{cur.name}</h3>
+              <p className="label light">Shop the look</p>
+              <div className="look-title-row">
+                <h2 key={cur.name} className="look-name">{cur.name}</h2>
+                <p className="look-count">0{look+1}<span>/03</span></p>
+              </div>
+              <div className="thumb-strip" role="tablist" aria-label="Choose a look">
+                {LOOKS.map((l,i)=>(
+                  <button key={l.name} role="tab" aria-selected={i===look} aria-label={l.name}
+                    className={`thumb${i===look?' on':''}`} onClick={()=>goLook(i)}>
+                    <img src={byId[l.hero].img} alt="" loading="lazy" decoding="async" />
+                    <span>{l.name}</span>
+                  </button>))}
+              </div>
               <div className="look-tiles" key={cur.name+'-tiles'}>
                 {cur.items.map((id,i)=>{ const p=byId[id]; return (
                   <article className="tile" key={id} style={{'--d':`${i*70}ms`}}>
                     <div className="tile-photo"><img src={p.img} alt={p.alt} loading="lazy" decoding="async" /></div>
-                    <p className="tile-cat">{p.catLabel}</p>
-                    <h4>{p.name}</h4>
-                    <p className="price">Enquire for price</p>
-                    <button className="add-btn" onClick={()=>addPlant(p)} aria-label={`Add ${p.name} to bag`}>
-                      {bag[p.id]?'In bag ✓ · Add another':'Add to bag'}
+                    <div className="tile-copy">
+                      <p className="tile-cat">{p.catLabel}</p>
+                      <h4>{p.name}</h4>
+                      <p className="price">Enquire for price</p>
+                    </div>
+                    <button className="add-btn small" onClick={()=>addPlant(p)} aria-label={`Add ${p.name} to bag`}>
+                      {bag[p.id]?'In bag ✓':'Add'}
                     </button>
                   </article>);})}
               </div>
-              <button className="cta wide" onClick={addLook}>Add all 3 to bag</button>
-              <p className="micro">Client photographs · names descriptive · price on enquiry</p>
+              <button className="cta wide terra" onClick={addLook}>Add all 3 to bag</button>
+              <p className="micro light">Client photographs · price on enquiry</p>
             </div>
           </div>
         </div>
@@ -263,7 +269,7 @@ export default function App() {
                 <h3>{p.name}</h3>
                 <p className="price">Enquire for price</p>
                 <button className="add-btn" onClick={()=>addPlant(p)} aria-label={`Add ${p.name} to bag`}>
-                  {bag[p.id]?'In bag ✓ · Add another':'Add to bag'}
+                  {bag[p.id]?'In bag ✓':'Add to bag'}
                 </button>
               </article>))}
             {!shown.length && <p className="empty">No plants match. <button onClick={()=>{setQuery('');setFilter('all');}}>Show all</button></p>}
