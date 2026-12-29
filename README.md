@@ -1,35 +1,37 @@
 # Vedic Grow
 
-VedicGrow "Living Sculpture" landing page — React + Vite + Tailwind CSS.
-Converted from the original single-file HTML/CSS/JS prototype, preserving
-design, copy and interactions (campaign banner carousel, Living Sculpture
-lookbook, Featured Picks filters, Shop by Category, enquiry bag, FAQ).
+VedicGrow premium e-commerce homepage — React + Vite + Tailwind CSS.
+Compact shop-first storefront: photographic hero carousel, category
+shortcuts, Living Sculpture shop-the-look, featured plant picks with
+search/filter, listed Soil & Care range, short About, enquiry bag.
 
-Plant species, prices and stock are owner-to-confirm placeholders.
-Verified facts only: est. 2022, ISO 9001:2015 as stated on vedicgrow.com,
-based at Delhi, info@vedicgrow.com, +91 98179 50030.
+Hero campaign imagery is illustrative (generated), labelled on-page;
+product photographs are client-provided. Plant names are descriptive
+placeholders; species, sizes, stock and prices are owner-to-confirm
+("Enquire for price"). Soil & Care prices are as listed on
+vedicgrow.com/shop — confirm before ordering. Verified facts only:
+est. 2022, ISO 9001:2015 as stated on vedicgrow.com, based at Delhi,
+info@vedicgrow.com, +91 98179 50030.
 
-## Run locally
+Previous portfolio-style version is preserved in git history
+(local tag `pre-ecommerce-2026-12-29`).
+
+## Run / build
 
 ```bash
 npm install
 npm run dev
-```
-
-## Build
-
-```bash
 npm run build   # outputs dist/
 npm run preview
 ```
 
-## Deploy (Vercel)
+## Deploy
 
-Import this repository in Vercel (framework preset: Vite) or run
-`vercel --prod`. Build command `npm run build`, output directory `dist`.
+Git-connected to Vercel (framework preset: Vite); pushes to `main`
+auto-deploy. Build `npm run build`, output `dist`.
 
-## Note on images
+## Images
 
-Images for `public/assets/` are committed in `assets-src/` as base64 text (`*.webp.b64`)
-and decoded back to binary by `scripts/decode-assets.mjs`, which runs
-automatically before `npm run dev` and `npm run build` (predev/prebuild).
+`public/assets/` binaries are committed in `assets-src/` as base64
+text (`*.webp.b64`) and decoded by `scripts/decode-assets.mjs`
+automatically before dev/build.
