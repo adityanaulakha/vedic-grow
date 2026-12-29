@@ -128,6 +128,30 @@ export default function App(){
       <button className="add-btn" onClick={()=>addProduct(p)} aria-label={`Add ${p.name} to bag`}>{bag[p.id]?'In bag ✓':'Add to bag'}</button>
     </article>);
 
+
+  const Rail=({label,children})=>{
+    const ref=useRef(null);
+    const [st,setSt]=useState({overflow:false,left:true,right:false});
+    const update=()=>{const el=ref.current;if(!el)return;const max=el.scrollWidth-el.clientWidth;
+      setSt({overflow:max>4,left:el.scrollLeft<=4,right:el.scrollLeft>=max-4});};
+    useEffect(()=>{update();const el=ref.current;if(!el)return;
+      const ro=('ResizeObserver' in window)?new ResizeObserver(update):null; ro?.observe(el);
+      window.addEventListener('resize',update);
+      const t=setTimeout(update,350);
+      return ()=>{ro?.disconnect();window.removeEventListener('resize',update);clearTimeout(t);};},[]);
+    const scroll=dir=>{const el=ref.current;if(!el)return;
+      const card=el.querySelector('.card');
+      const step=card?card.getBoundingClientRect().width+18:el.clientWidth*.8;
+      el.scrollBy({left:dir*Math.max(step,Math.min(el.clientWidth*.85,step*2)),behavior:reducedMotion()?'auto':'smooth'});};
+    return (
+    <div className="rail-wrap">
+      {st.overflow&&<div className="rail-controls">
+        <button type="button" aria-label={`Scroll ${label} left`} disabled={st.left} onClick={()=>scroll(-1)}>←</button>
+        <button type="button" aria-label={`Scroll ${label} right`} disabled={st.right} onClick={()=>scroll(1)}>→</button>
+      </div>}
+      <div className="rail" ref={ref} onScroll={update} role="region" aria-label={label} tabIndex="0">{children}</div>
+    </div>);};
+
   const Lookbook=()=>(
     <section className="looks" id="looks" ref={lookRef}
       onMouseEnter={()=>pause.current.look=true} onMouseLeave={()=>pause.current.look=false}
@@ -190,14 +214,14 @@ export default function App(){
     <section className={`module ${className}`}><div className="wrap">
       <div className="sec-head reveal"><div><p className="label">{label}</p><h2>{title}</h2><p className="micro">{note}</p></div>
         <Link to="/shop" className="ghost">Shop all →</Link></div>
-      <div className="grid">{items.map((p,i)=><Card key={p.id} p={p} i={i} badge={badge} />)}</div>
+      <Rail label={label}>{items.map((p,i)=><Card key={p.id} p={p} i={i} badge={badge} />)}</Rail>
     </div></section>);
 
   const AboutBlock=()=>(
     <section className="about" id="about"><div className="wrap about-grid">
-      <figure className="about-photo reveal">
-        <img src="/assets/hero-bonsai-desktop.webp" alt="Illustrative photograph of a bonsai in a sunlit interior" loading="lazy" decoding="async" />
-        <figcaption>Illustrative imagery · actual plants in shop</figcaption>
+      <figure className="about-photo story-photo reveal">
+        <img src="/assets/plant-topiary-tower.webp" alt="Multi-tier cloud-pruned topiary tree, client photograph shown full-silhouette" loading="lazy" decoding="async" />
+        <figcaption>Client photograph · Multi-Tier Topiary Tree</figcaption>
       </figure>
       <div className="about-copy reveal">
         <img className="about-logo" src="/assets/logo-original-320.webp" width="320" height="204" alt="VedicGrow — Adds Life" loading="lazy" />
@@ -245,17 +269,17 @@ export default function App(){
       <Lookbook/>
       <Module label="Bestsellers · prototype curation" title={<>Most <em>wanted</em></>}
         note="Curated placeholder selection — bestseller status owner-to-confirm."
-        items={[byId['topiary-tower'],byId['bonsai-bowl'],byId['spiral-woven'],byId['vermicompost']]} badge="Curated" />
+        items={[byId['topiary-tower'],byId['bonsai-bowl'],byId['spiral-woven'],byId['cloud-bonsai'],byId['vermicompost']]} badge="Curated" />
       <section className="module arrivals"><div className="wrap">
         <div className="sec-head reveal"><div><p className="label">New arrivals · prototype</p><h2>Fresh to the <em>shop</em></h2>
           <p className="micro">Arrival dates owner-to-confirm — no launch dates claimed.</p></div>
           <Link to="/shop" className="ghost">Shop all →</Link></div>
-        <div className="rail">{[byId['hanging-jade'],byId['cloud-bonsai'],byId['woven-lattice'],byId['potting'],byId['tools']]
-          .map((p,i)=><Card key={p.id} p={p} i={i} badge="Prototype" />)}</div>
+        <Rail label="New arrivals">{[byId['hanging-jade'],byId['cloud-bonsai'],byId['woven-lattice'],byId['spiral-woven'],byId['potting'],byId['tools']]
+          .map((p,i)=><Card key={p.id} p={p} i={i} badge="Prototype" />)}</Rail>
       </div></section>
       <Module label="Shop plants" title={<>Featured <em>picks</em></>}
         note="Client photographs · enquire for plant prices."
-        items={PLANTS.slice(0,4)} className="featured" />
+        items={PLANTS} className="featured" />
       <section className="soil-teaser"><div className="wrap soil-teaser-in reveal">
         <div><p className="label">Soil &amp; Care</p><h2>Feed the <em>sculpture</em></h2>
           <p className="micro">Listed prices from vedicgrow.com — confirm before ordering.</p></div>
@@ -315,28 +339,91 @@ export default function App(){
       <p className="micro">Some product photographs are illustrative placeholders until owner-supplied photos are confirmed.</p>
     </div></main>);
 
+  const ContactBlock=()=>(
+    <section className="contact-block reveal" aria-label="Contact VedicGrow">
+      <div><p className="label">Contact us</p><h2>Talk to <em>VedicGrow</em></h2>
+        <p>Enquiry-first for plants: call or email with the plant names from your bag. Nothing is sent or charged on this prototype.</p>
+        <div className="about-actions">
+          <a className="cta terra" href="tel:+919817950030">Call +91 98179 50030</a>
+          <a className="ghost" href="mailto:info@vedicgrow.com">info@vedicgrow.com</a>
+          <button className="ghost" onClick={copyManifest}>{copied?'Copied ✓':'Copy bag enquiry'}</button>
+        </div></div>
+      <ul className="fact-list contact-facts">
+        <li><b>Phone</b><span><a href="tel:+919817950030">+91 98179 50030</a></span></li>
+        <li><b>Email</b><span><a href="mailto:info@vedicgrow.com">info@vedicgrow.com</a></span></li>
+        <li><b>Based at</b><span>Delhi</span></li>
+        <li><b>Postal</b><span>260/30, Sainik Nagar, Bahadurgarh, Jhajjar-124507, Haryana</span></li>
+        <li><b>Hours / WhatsApp</b><span>Owner-to-confirm</span></li>
+        <li><b>Official site</b><span><a href="https://vedicgrow.com/" target="_blank" rel="noopener">vedicgrow.com ↗</a></span></li>
+      </ul>
+    </section>);
+
   const AboutPage=()=>(
     <main className="page"><div className="wrap">
       <p className="crumbs"><Link to="/">Home</Link> / About</p>
       <div className="about-page-grid">
-        <figure className="about-photo reveal"><img src="/assets/hero-topiary-desktop.webp" alt="Illustrative photograph of a sculptural topiary in a sunlit interior" />
-          <figcaption>Illustrative imagery · actual plants in shop</figcaption></figure>
+        <figure className="about-photo story-photo reveal">
+          <img src="/assets/plant-bonsai-bowl.webp" alt="Dense green bonsai with exposed roots in a large white bowl, client photograph shown full-silhouette" />
+          <figcaption>Client photograph · Bonsai in Bowl</figcaption></figure>
         <div className="reveal"><p className="label">About VedicGrow</p>
           <h1 className="page-title">Living sculpture, <em>based at Delhi.</em></h1>
           <p>VedicGrow is by Eeshanvi India Enterprises, est. 2022. The brand pairs specimen plants — topiary, bonsai, woven and hanging forms — with a soil &amp; care range listed on vedicgrow.com.</p>
           <p>ISO 9001:2015 is as stated on vedicgrow.com. Plant species, sizes, stock and prices are owner-to-confirm; that is why plants are enquiry-first here.</p>
-          <ul className="fact-list">
-            <li><b>Based at</b><span>Delhi</span></li>
-            <li><b>Postal</b><span>260/30, Sainik Nagar, Bahadurgarh, Jhajjar-124507, Haryana</span></li>
-            <li><b>Phone</b><span><a href="tel:+919817950030">+91 98179 50030</a></span></li>
-            <li><b>Email</b><span><a href="mailto:info@vedicgrow.com">info@vedicgrow.com</a></span></li>
-            <li><b>Hours / WhatsApp</b><span>Owner-to-confirm</span></li>
-          </ul>
           <div className="about-actions"><Link to="/shop" className="cta">Shop plants</Link>
-            <Link to="/collections" className="ghost">Collections</Link></div>
+            <Link to="/contact" className="ghost">Contact us</Link></div>
         </div>
       </div>
-      <div className="grid about-plants">{PLANTS.slice(0,4).map((p,i)=><Card key={p.id} p={p} i={i} />)}</div>
+
+      <section className="about-section"><div className="sec-head reveal"><div>
+        <p className="label">What VedicGrow offers</p><h2>Plants first, <em>care alongside</em></h2></div></div>
+        <div className="offer-grid">
+          {CATS.slice(1,4).map((c,i)=>(
+            <article key={c.key} className="offer-card reveal" style={{'--d':`${i*70}ms`}}>
+              <span className="offer-photo"><img src={c.img} alt="" loading="lazy" decoding="async" /></span>
+              <h3>{c.label}</h3><p>{c.blurb}. Client photographs, full silhouette; price on enquiry.</p>
+              <button className="ghost" onClick={()=>shopCat(c.key)}>Shop {c.label}</button>
+            </article>))}
+          <article className="offer-card reveal" style={{'--d':'210ms'}}>
+            <span className="offer-photo"><img src="/assets/vermicompost-560.webp" alt="Dark vermicompost texture" loading="lazy" decoding="async" /></span>
+            <h3>Soil &amp; Care</h3><p>Listed range on vedicgrow.com — vermicompost ₹149, potting soil ₹200, earthworms ₹140, tool set ₹289, as listed.</p>
+            <Link to="/soil-care" className="ghost">Shop Soil &amp; Care</Link>
+          </article>
+        </div>
+      </section>
+
+      <section className="about-editorial">
+        <div className="about-editorial-copy reveal">
+          <p className="label">How enquiry works</p>
+          <h2>Photographed as they are. <em>Confirmed before ordering.</em></h2>
+          <p>Every plant image in this shop is the client's own photograph, shown without cropping the silhouette away. Add plants to your bag, copy the enquiry, then call or email — availability, sizes and prices are confirmed by VedicGrow before anything is ordered.</p>
+          <ul className="fact-list">
+            <li><b>Brand</b><span>VedicGrow · Eeshanvi India Enterprises · est. 2022</span></li>
+            <li><b>Stated on site</b><span>ISO 9001:2015 (as stated on vedicgrow.com)</span></li>
+            <li><b>Plant details</b><span>Species, sizes, stock, prices — owner-to-confirm</span></li>
+          </ul>
+        </div>
+        <figure className="about-photo story-photo reveal">
+          <img src="/assets/plant-woven-lattice.webp" alt="Specimen tree with a woven lattice trunk form, client photograph shown full-silhouette" loading="lazy" decoding="async" />
+          <figcaption>Client photograph · Woven Lattice Tree</figcaption>
+        </figure>
+      </section>
+
+      <div className="sec-head reveal"><div><p className="label">From the shop</p><h2>Meet the <em>plants</em></h2></div>
+        <Link to="/shop" className="ghost">Shop all →</Link></div>
+      <Rail label="Plants from the shop">{PLANTS.map((p,i)=><Card key={p.id} p={p} i={i} />)}</Rail>
+      <ContactBlock/>
+    </div></main>);
+
+  const ContactPage=()=>(
+    <main className="page"><div className="wrap">
+      <p className="crumbs"><Link to="/">Home</Link> / Contact</p>
+      <div className="reveal"><p className="label">Contact us</p>
+        <h1 className="page-title">Enquire, <em>then order.</em></h1>
+        <p className="micro">Verified contact details from vedicgrow.com. No form here sends anything — call, email, or copy your bag enquiry.</p></div>
+      <ContactBlock/>
+      <div className="sec-head reveal"><div><p className="label">While you wait</p><h2>Browse the <em>plants</em></h2></div>
+        <Link to="/shop" className="ghost">Shop all →</Link></div>
+      <Rail label="Browse plants">{PLANTS.map((p,i)=><Card key={p.id} p={p} i={i} />)}</Rail>
     </div></main>);
 
   const ProductPage=({id})=>{
@@ -369,11 +456,11 @@ export default function App(){
         </div>
       </div>
       <div className="sec-head"><div><p className="label">You may also like</p><h2>More <em>{p.catLabel.toLowerCase()}</em></h2></div></div>
-      <div className="grid">{related.map((r,i)=><Card key={r.id} p={r} i={i} />)}</div>
+      <Rail label="Related products">{related.map((r,i)=><Card key={r.id} p={r} i={i} />)}</Rail>
     </div></main>;
   };
 
-  const navItems=[['/','Home'],['/shop','Shop'],['/collections','Plants'],['/soil-care','Soil & Care'],['/about','About']];
+  const navItems=[['/','Home'],['/shop','Shop'],['/collections','Plants'],['/soil-care','Soil & Care'],['/about','About'],['/contact','Contact']];
   const isActive=to=>to==='/'?route.path==='/':route.path.startsWith(to);
 
   return (
@@ -398,14 +485,15 @@ export default function App(){
       {navItems.map(([to,l])=><Link key={to} to={to}>{l}</Link>)}</nav>}
     </header>
 
-    <div id="main">
+    <div id="main" key={route.path} className="page-enter">
       {route.path==='/'&&<Home/>}
       {route.path==='/shop'&&<ShopPage/>}
       {route.path==='/collections'&&<CollectionsPage/>}
       {route.path==='/soil-care'&&<SoilPage/>}
       {route.path==='/about'&&<AboutPage/>}
+      {route.path==='/contact'&&<ContactPage/>}
       {route.path.startsWith('/product/')&&<ProductPage id={route.path.split('/')[2]} />}
-      {!['/','/shop','/collections','/soil-care','/about'].includes(route.path)&&!route.path.startsWith('/product/')&&(
+      {!['/','/shop','/collections','/soil-care','/about','/contact'].includes(route.path)&&!route.path.startsWith('/product/')&&(
         <main className="page"><div className="wrap"><h1 className="page-title">Page not found</h1>
           <Link to="/" className="cta">Go home</Link></div></main>)}
     </div>
@@ -422,7 +510,7 @@ export default function App(){
         {CATS.slice(1,5).map(c=><button key={c.key} className="foot-link" onClick={()=>shopCat(c.key)}>{c.label}</button>)}</nav>
       <nav aria-label="Help"><b>Enquiry</b>
         <button className="foot-link" onClick={()=>setBagOpen(true)}>Your bag ({bagCount})</button>
-        <Link to="/about">About</Link><a href="tel:+919817950030">Call us</a>
+        <Link to="/about">About</Link><Link to="/contact">Contact</Link><a href="tel:+919817950030">Call us</a>
         <a href="mailto:info@vedicgrow.com">Email us</a></nav>
     </div>
     <p className="wrap foot-small">© {new Date().getFullYear()} VedicGrow · Eeshanvi India Enterprises · Prototype enquiry store — nothing is sent or charged here. Plant prices, stock and sizes owner-to-confirm.</p>
