@@ -1,18 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 const PLANTS = [
-  { id:'topiary-tower', type:'plant', cat:'specimen', catLabel:'Specimen', name:'Multi-Tier Topiary Tree', img:'/assets/plant-topiary-tower.webp', alt:'Multi-tier cloud-pruned topiary tree with thick pale trunks', price:null },
-  { id:'cloud-bonsai', type:'plant', cat:'bonsai', catLabel:'Bonsai', name:'Cloud-Pruned Bonsai', img:'/assets/plant-cloud-bonsai.webp', alt:'Cloud-pruned bonsai in a shallow bowl', price:null },
-  { id:'bonsai-bowl', type:'plant', cat:'bonsai', catLabel:'Bonsai', name:'Bonsai in Bowl', img:'/assets/plant-bonsai-bowl.webp', alt:'Dense green bonsai with exposed roots in a large white bowl', price:null },
-  { id:'woven-lattice', type:'plant', cat:'woven', catLabel:'Woven form', name:'Woven Lattice Tree', img:'/assets/plant-woven-lattice.webp', alt:'Specimen tree with a woven lattice trunk form', price:null },
-  { id:'spiral-woven', type:'plant', cat:'woven', catLabel:'Woven form', name:'Spiral Woven-Stem Plant', img:'/assets/plant-spiral-woven.webp', alt:'Spiral woven-stem plant in a pot', price:null },
-  { id:'hanging-jade', type:'plant', cat:'hanging', catLabel:'Hanging', name:'Hanging Plant Basket', img:'/assets/plant-hanging-jade.webp', alt:'Mounded plant in a hanging basket', price:null },
+  { id:'topiary-tower', type:'plant', cat:'specimen', catLabel:'Specimen', name:'Multi-Tier Topiary Tree', img:'/assets/plant-topiary-tower.webp', alt:'Multi-tier cloud-pruned topiary tree with thick pale trunks', price:null, rail:'/assets/crop-topiary-tower-640.webp', altImg:'/assets/crop-topiary-tower-480.webp' },
+  { id:'cloud-bonsai', type:'plant', cat:'bonsai', catLabel:'Bonsai', name:'Cloud-Pruned Bonsai', img:'/assets/plant-cloud-bonsai.webp', alt:'Cloud-pruned bonsai in a shallow bowl', price:null, rail:'/assets/crop-cloud-bonsai-640.webp', altImg:'/assets/crop-cloud-bonsai-340.webp' },
+  { id:'bonsai-bowl', type:'plant', cat:'bonsai', catLabel:'Bonsai', name:'Bonsai in Bowl', img:'/assets/plant-bonsai-bowl.webp', alt:'Dense green bonsai with exposed roots in a large white bowl', price:null, rail:'/assets/crop-bonsai-bowl-640.webp', altImg:'/assets/crop-bonsai-bowl-480.webp' },
+  { id:'woven-lattice', type:'plant', cat:'woven', catLabel:'Woven form', name:'Woven Lattice Tree', img:'/assets/plant-woven-lattice.webp', alt:'Specimen tree with a woven lattice trunk form', price:null, rail:'/assets/crop-woven-lattice-640.webp', altImg:'/assets/crop-woven-lattice-340.webp' },
+  { id:'spiral-woven', type:'plant', cat:'woven', catLabel:'Woven form', name:'Spiral Woven-Stem Plant', img:'/assets/plant-spiral-woven.webp', alt:'Spiral woven-stem plant in a pot', price:null, rail:'/assets/crop-spiral-woven-640.webp', altImg:'/assets/crop-spiral-woven-480.webp' },
+  { id:'hanging-jade', type:'plant', cat:'hanging', catLabel:'Hanging', name:'Hanging Plant Basket', img:'/assets/plant-hanging-jade.webp', alt:'Mounded plant in a hanging basket', price:null, rail:'/assets/crop-hanging-jade-640.webp', altImg:'/assets/crop-hanging-jade-480.webp' },
 ];
 const SOIL = [
-  { id:'vermicompost', type:'soil', cat:'soil', catLabel:'Soil & Care', name:'Vermicompost Fertilizer', sub:'1 kg · as listed', price:'₹149', img:'/assets/vermicompost-1000.webp', alt:'Cupped hands holding dark vermicompost' },
-  { id:'potting', type:'soil', cat:'soil', catLabel:'Soil & Care', name:'Garden Potting Soil', sub:'5 kg · as listed', price:'₹200', img:'/assets/banner-greenery-desktop-1540.webp', alt:'Illustrative greenery photograph', imageNote:'Illustrative image · product photo to confirm' },
-  { id:'earthworms', type:'soil', cat:'soil', catLabel:'Soil & Care', name:'Earthworms — Eisenia fetida', sub:'As listed', price:'₹140', img:'/assets/vermicompost-560.webp', alt:'Dark vermicompost texture', imageNote:'Illustrative image · product photo to confirm' },
-  { id:'tools', type:'soil', cat:'soil', catLabel:'Soil & Care', name:'Hand Gardening Tool Set', sub:'As listed', price:'₹289', img:'/assets/banner-home-desktop-1540.webp', alt:'Illustrative garden photograph', imageNote:'Illustrative image · product photo to confirm' },
+  { id:'vermicompost', type:'soil', cat:'soil', catLabel:'Soil & Care', name:'Vermicompost Fertilizer', sub:'1 kg · as listed', price:'₹149', img:'/assets/vermicompost-1000.webp', rail:'/assets/vermicompost-560.webp', altImg:'/assets/vermicompost-560.webp', alt:'Cupped hands holding dark vermicompost' },
+  { id:'potting', type:'soil', cat:'soil', catLabel:'Soil & Care', name:'Garden Potting Soil', sub:'5 kg · as listed', price:'₹200', img:'/assets/soil-potting.webp', rail:'/assets/soil-potting-detail.webp', altImg:'/assets/soil-potting-detail.webp', alt:'Illustrative photograph of an unbranded sack of potting soil beside a potted seedling', imageNote:'Illustrative image · product photo to confirm' },
+  { id:'earthworms', type:'soil', cat:'soil', catLabel:'Soil & Care', name:'Earthworms — Eisenia fetida', sub:'As listed', price:'₹140', img:'/assets/vermicompost-560.webp', rail:'/assets/vermicompost-1000.webp', altImg:'/assets/vermicompost-1000.webp', alt:'Dark vermicompost texture', imageNote:'Illustrative image · product photo to confirm' },
+  { id:'tools', type:'soil', cat:'soil', catLabel:'Soil & Care', name:'Hand Gardening Tool Set', sub:'As listed', price:'₹289', img:'/assets/soil-tools.webp', rail:'/assets/soil-tools-detail.webp', altImg:'/assets/soil-tools-detail.webp', alt:'Illustrative photograph of an unbranded wooden-handled hand gardening tool set on limestone', imageNote:'Illustrative image · product photo to confirm' },
 ];
 const PRODUCTS = [...PLANTS, ...SOIL];
 const byId = Object.fromEntries(PRODUCTS.map(p=>[p.id,p]));
@@ -27,12 +27,12 @@ const HERO = [
   { img:'hero-hanging', look:2, eyebrow:'Woven & Hanging', title:<>Green, at<br/><em>every level.</em></>, line:'Woven stems below. Hanging green above.', alt:'Illustrative photograph of a hanging basket and specimen plant in a sunlit room' },
 ];
 const CATS = [
-  { key:'all', label:'All plants', img:'/assets/plant-topiary-tower.webp', blurb:'Every photographed specimen' },
-  { key:'specimen', label:'Topiary', img:'/assets/cat-topiary.webp', blurb:'Statement forms, pruned in tiers' },
-  { key:'bonsai', label:'Bonsai', img:'/assets/cat-bonsai.webp', blurb:'Old roots, quiet canopy' },
-  { key:'woven', label:'Woven', img:'/assets/cat-woven.webp', blurb:'Lattice and spiral stem forms' },
-  { key:'hanging', label:'Hanging', img:'/assets/cat-hanging.webp', blurb:'Green at eye level and above' },
-  { key:'soil', label:'Soil & Care', img:'/assets/cat-soil.webp', blurb:'Listed range from vedicgrow.com' },
+  { key:'all', label:'All plants', img:'/assets/cat-topiary.webp', thumb:'/assets/crop-cloud-bonsai-340.webp', coll:'/assets/nursery-editorial.webp', blurb:'Every photographed specimen' },
+  { key:'specimen', label:'Topiary', img:'/assets/cat-topiary.webp', thumb:'/assets/crop-topiary-tower-340.webp', coll:'/assets/hero-topiary-mobile.webp', blurb:'Statement forms, pruned in tiers' },
+  { key:'bonsai', label:'Bonsai', img:'/assets/cat-bonsai.webp', thumb:'/assets/crop-bonsai-bowl-340.webp', coll:'/assets/hero-bonsai-mobile.webp', blurb:'Old roots, quiet canopy' },
+  { key:'woven', label:'Woven', img:'/assets/cat-woven.webp', thumb:'/assets/crop-woven-lattice-340.webp', coll:'/assets/banner-sculpture-mobile-780.webp', blurb:'Lattice and spiral stem forms' },
+  { key:'hanging', label:'Hanging', img:'/assets/cat-hanging.webp', thumb:'/assets/crop-hanging-jade-340.webp', coll:'/assets/hero-hanging-mobile.webp', blurb:'Green at eye level and above' },
+  { key:'soil', label:'Soil & Care', img:'/assets/cat-soil.webp', thumb:'/assets/vermicompost-560.webp', coll:'/assets/soil-potting.webp', blurb:'Listed range from vedicgrow.com' },
 ];
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const priceLabel = p => p.price || 'Enquire for price';
@@ -116,10 +116,10 @@ export default function App(){
   const Link=({to,children,className,onClick,...rest})=>(
     <a href={to} className={className} {...rest} onClick={e=>{e.preventDefault();onClick?.();navigate(to);}}>{children}</a>);
 
-  const Card=({p,i=0,badge})=>(
+  const Card=({p,i=0,badge,img})=>(
     <article className="card reveal" style={{'--d':`${(i%4)*60}ms`}}>
       <Link to={`/product/${p.id}`} className="card-photo" aria-label={`View ${p.name}`}>
-        <img src={p.img} alt={p.alt} loading="lazy" decoding="async" />
+        <img src={img||p.img} alt={p.alt} loading="lazy" decoding="async" />
         {badge&&<span className="card-badge">{badge}</span>}
       </Link>
       <p className="tile-cat">{p.catLabel}</p>
@@ -178,14 +178,14 @@ export default function App(){
             {LOOKS.map((l,i)=>(
               <button key={l.name} role="tab" aria-selected={i===look} aria-label={l.name}
                 className={`thumb${i===look?' on':''}`} onClick={()=>goLook(i)}>
-                <span className="thumb-frame"><img src={byId[l.hero].img} alt="" loading="lazy" decoding="async" /></span>
+                <span className="thumb-frame"><img src={byId[l.hero].altImg} alt="" loading="lazy" decoding="async" /></span>
                 <span>{l.name}</span>
               </button>))}
           </div>
           <div className="look-tiles" key={cur.name+'-tiles'}>
             {cur.items.map((id,i)=>{const p=byId[id];return(
               <article className="tile" key={id} style={{'--d':`${i*70}ms`}}>
-                <Link to={`/product/${p.id}`} className="tile-photo" aria-label={`View ${p.name}`}><img src={p.img} alt={p.alt} loading="lazy" decoding="async" /></Link>
+                <Link to={`/product/${p.id}`} className="tile-photo" aria-label={`View ${p.name}`}><img src={p.rail} alt={p.alt} loading="lazy" decoding="async" /></Link>
                 <div className="tile-copy"><p className="tile-cat">{p.catLabel}</p>
                   <h4><Link to={`/product/${p.id}`}>{p.name}</Link></h4><p className="price">Enquire for price</p></div>
                 <button className="add-btn small" onClick={()=>addProduct(p)} aria-label={`Add ${p.name} to bag`}>{bag[p.id]?'In bag ✓':'Add'}</button>
@@ -216,18 +216,18 @@ export default function App(){
       <p className="micro cat-note">Category imagery is illustrative · actual photographed plants are in the shop</p>
     </div></section>);
 
-  const Module=({label,title,note,items,badge,className=''})=>(
+  const Module=({label,title,note,items,badge,className='',variant='rail'})=>(
     <section className={`module ${className}`}><div className="wrap">
       <div className="sec-head reveal"><div><p className="label">{label}</p><h2>{title}</h2><p className="micro">{note}</p></div>
         <Link to="/shop" className="ghost">Shop all →</Link></div>
-      <Rail label={label}>{items.map((p,i)=><Card key={p.id} p={p} i={i} badge={badge} />)}</Rail>
+      <Rail label={label}>{items.map((p,i)=><Card key={p.id} p={p} i={i} badge={badge} img={variant==='main'?p.img:p.rail} />)}</Rail>
     </div></section>);
 
   const AboutBlock=()=>(
     <section className="about" id="about"><div className="wrap about-grid">
       <figure className="about-photo story-photo reveal">
-        <img src="/assets/plant-topiary-tower.webp" alt="Multi-tier cloud-pruned topiary tree, client photograph shown full-silhouette" loading="lazy" decoding="async" />
-        <figcaption>Client photograph · Multi-Tier Topiary Tree</figcaption>
+        <img src="/assets/nursery-editorial.webp" alt="Illustrative photograph of sculptural topiary and bonsai in a sunlit nursery" loading="lazy" decoding="async" />
+        <figcaption>Illustrative nursery imagery</figcaption>
       </figure>
       <div className="about-copy reveal">
         <img className="about-logo" src="/assets/logo-original-320.webp" width="320" height="204" alt="VedicGrow — Adds Life" loading="lazy" />
@@ -268,7 +268,7 @@ export default function App(){
       <nav className="cat-strip" aria-label="Shop by category">
         {CATS.map(c=>(
           <button key={c.key} className="cat-chip" onClick={()=>shopCat(c.key)}>
-            <span className="cat-thumb"><img src={c.img} alt="" loading="lazy" decoding="async" /></span><span>{c.label}</span>
+            <span className="cat-thumb"><img src={c.thumb} alt="" loading="lazy" decoding="async" /></span><span>{c.label}</span>
           </button>))}
       </nav>
       <CategorySection/>
@@ -281,11 +281,11 @@ export default function App(){
           <p className="micro">Arrival dates owner-to-confirm — no launch dates claimed.</p></div>
           <Link to="/shop" className="ghost">Shop all →</Link></div>
         <Rail label="New arrivals">{[byId['hanging-jade'],byId['cloud-bonsai'],byId['woven-lattice'],byId['spiral-woven'],byId['potting'],byId['tools']]
-          .map((p,i)=><Card key={p.id} p={p} i={i} badge="Prototype" />)}</Rail>
+          .map((p,i)=><Card key={p.id} p={p} i={i} badge="Prototype" img={p.altImg} />)}</Rail>
       </div></section>
       <Module label="Shop plants" title={<>Featured <em>picks</em></>}
         note="Client photographs · enquire for plant prices."
-        items={PLANTS} className="featured" />
+        items={PLANTS} className="featured" variant="main" />
       <section className="soil-teaser"><div className="wrap soil-teaser-in reveal">
         <div><p className="label">Soil &amp; Care</p><h2>Feed the <em>sculpture</em></h2>
           <p className="micro">Listed prices from vedicgrow.com — confirm before ordering.</p></div>
@@ -323,7 +323,7 @@ export default function App(){
         {CATS.slice(1).map((c,i)=>(
           <button key={c.key} className={`collection-card reveal${i===0?' featured':''}`} style={{'--d':`${i*70}ms`}}
             onClick={()=>shopCat(c.key)} aria-label={`Shop ${c.label}`}>
-            <img src={c.img} alt="" width="960" height="1200" loading="lazy" decoding="async" />
+            <img src={c.coll} alt="" width="960" height="1200" loading="lazy" decoding="async" />
             <span className="cat-shade" aria-hidden="true" />
             <span className="cat-card-copy">
               <span className="cat-card-text"><b>{c.label}</b>
@@ -340,33 +340,15 @@ export default function App(){
     <main className="page"><div className="wrap">
       <p className="crumbs"><Link to="/">Home</Link> / Soil &amp; Care</p>
       <div className="soil-hero reveal">
-        <figure><img src="/assets/vermicompost-1000.webp" alt="Cupped hands holding dark vermicompost" /></figure>
+        <figure className="soil-hero-fig"><img src="/assets/banner-greenery-desktop-1540.webp" alt="Illustrative photograph of lush garden greenery" />
+          <figcaption>Illustrative imagery</figcaption></figure>
         <div><p className="label">Soil &amp; Care</p><h1 className="page-title">Listed on <em>vedicgrow.com</em></h1>
           <p>Prices below are as listed on the official shop when checked. Confirm price and stock before ordering.</p>
           <a className="ghost" href="https://vedicgrow.com/shop/" target="_blank" rel="noopener">Official shop ↗</a></div>
       </div>
       <div className="grid">{SOIL.map((p,i)=><Card key={p.id} p={p} i={i} />)}</div>
-      <p className="micro">Some product photographs are illustrative placeholders until owner-supplied photos are confirmed.</p>
+      <p className="micro">Potting soil, earthworm and tool-set photographs are clean illustrative compositions, clearly labelled on each product, until owner-supplied photos are confirmed.</p>
     </div></main>);
-
-  const ContactBlock=()=>(
-    <section className="contact-block reveal" aria-label="Contact VedicGrow">
-      <div><p className="label">Contact us</p><h2>Talk to <em>VedicGrow</em></h2>
-        <p>Enquiry-first for plants: call or email with the plant names from your bag. Nothing is sent or charged on this prototype.</p>
-        <div className="about-actions">
-          <a className="cta terra" href="tel:+919817950030">Call +91 98179 50030</a>
-          <a className="ghost" href="mailto:info@vedicgrow.com">info@vedicgrow.com</a>
-          <button className="ghost" onClick={copyManifest}>{copied?'Copied ✓':'Copy bag enquiry'}</button>
-        </div></div>
-      <ul className="fact-list contact-facts">
-        <li><b>Phone</b><span><a href="tel:+919817950030">+91 98179 50030</a></span></li>
-        <li><b>Email</b><span><a href="mailto:info@vedicgrow.com">info@vedicgrow.com</a></span></li>
-        <li><b>Based at</b><span>Delhi</span></li>
-        <li><b>Postal</b><span>260/30, Sainik Nagar, Bahadurgarh, Jhajjar-124507, Haryana</span></li>
-        <li><b>Hours / WhatsApp</b><span>Owner-to-confirm</span></li>
-        <li><b>Official site</b><span><a href="https://vedicgrow.com/" target="_blank" rel="noopener">vedicgrow.com ↗</a></span></li>
-      </ul>
-    </section>);
 
   const AboutPage=()=>(
     <main className="page"><div className="wrap">
@@ -389,12 +371,12 @@ export default function App(){
         <div className="offer-grid">
           {CATS.slice(1,4).map((c,i)=>(
             <article key={c.key} className="offer-card reveal" style={{'--d':`${i*70}ms`}}>
-              <span className="offer-photo"><img src={c.img} alt="" loading="lazy" decoding="async" /></span>
+              <span className="offer-photo"><img src={['/assets/crop-topiary-tower-480.webp','/assets/crop-cloud-bonsai-640.webp','/assets/crop-spiral-woven-480.webp'][i]} alt="" loading="lazy" decoding="async" /></span>
               <h3>{c.label}</h3><p>{c.blurb}. Client photographs, full silhouette; price on enquiry.</p>
               <button className="ghost" onClick={()=>shopCat(c.key)}>Shop {c.label}</button>
             </article>))}
           <article className="offer-card reveal" style={{'--d':'210ms'}}>
-            <span className="offer-photo"><img src="/assets/cat-soil.webp" alt="Illustrative photograph of hands holding potting mix with garden tools" loading="lazy" decoding="async" /></span>
+            <span className="offer-photo"><img src="/assets/soil-tools-detail.webp" alt="Illustrative photograph of an unbranded hand gardening tool set" loading="lazy" decoding="async" /></span>
             <h3>Soil &amp; Care</h3><p>Listed range on vedicgrow.com — vermicompost ₹149, potting soil ₹200, earthworms ₹140, tool set ₹289, as listed.</p>
             <Link to="/soil-care" className="ghost">Shop Soil &amp; Care</Link>
           </article>
@@ -418,23 +400,98 @@ export default function App(){
         </figure>
       </section>
 
-      <div className="sec-head reveal"><div><p className="label">From the shop</p><h2>Meet the <em>plants</em></h2></div>
-        <Link to="/shop" className="ghost">Shop all →</Link></div>
-      <Rail label="Plants from the shop">{PLANTS.map((p,i)=><Card key={p.id} p={p} i={i} />)}</Rail>
-      <ContactBlock/>
+      <section className="about-cta reveal">
+        <div><p className="label light">Enquiry-first</p>
+          <h2>See a plant you like? <em>Ask us about it.</em></h2>
+          <p>Availability, sizes and prices are confirmed by VedicGrow before ordering.</p></div>
+        <div className="about-actions">
+          <Link to="/shop" className="cta terra">Shop plants</Link>
+          <Link to="/contact" className="ghost on-dark">Contact us</Link>
+        </div>
+      </section>
     </div></main>);
 
-  const ContactPage=()=>(
+  const ContactPage=()=>{
+    const [form,setForm]=useState({name:'',email:'',phone:'',type:'Plant enquiry',message:''});
+    const [errors,setErrors]=useState({});
+    const [ready,setReady]=useState(false);
+    const set=(k,v)=>{setForm(f=>({...f,[k]:v}));setErrors(e=>({...e,[k]:''}));setReady(false);};
+    const validate=()=>{
+      const e={};
+      if(form.name.trim().length<2) e.name='Please enter your name.';
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) e.email='Enter a valid email address.';
+      if(form.phone.trim() && !/^[+()\-\s\d]{7,16}$/.test(form.phone.trim())) e.phone='Enter a valid phone number, or leave it blank.';
+      if(form.message.trim().length<10) e.message='Tell us a little more (at least 10 characters).';
+      setErrors(e); return !Object.keys(e).length;
+    };
+    const enquiryText=()=>`Hello VedicGrow team,\n\n${form.type}\nName: ${form.name.trim()}\nEmail: ${form.email.trim()}${form.phone.trim()?`\nPhone: ${form.phone.trim()}`:''}\n\n${form.message.trim()}\n\nPlease confirm availability, sizes and prices. Thank you!`;
+    const copyEnquiry=async()=>{ if(!validate())return;
+      try{await navigator.clipboard.writeText(enquiryText());setReady(true);setNote('Enquiry copied — paste it into email or a message');}
+      catch{setNote('Copy failed — use the email draft instead');} };
+    const mailDraft=()=>{ if(!validate())return;
+      window.location.href=`mailto:info@vedicgrow.com?subject=${encodeURIComponent('VedicGrow enquiry — '+form.type)}&body=${encodeURIComponent(enquiryText())}`; };
+    const field=(id,label,node,error,optional)=>(
+      <div className="form-field">
+        <label htmlFor={id}>{label}{optional&&<span className="optional"> (optional)</span>}</label>
+        {node}
+        {error&&<p className="form-error" id={`${id}-error`} role="alert">{error}</p>}
+      </div>);
+    return (
     <main className="page"><div className="wrap">
       <p className="crumbs"><Link to="/">Home</Link> / Contact</p>
-      <div className="reveal"><p className="label">Contact us</p>
-        <h1 className="page-title">Enquire, <em>then order.</em></h1>
-        <p className="micro">Verified contact details from vedicgrow.com. No form here sends anything — call, email, or copy your bag enquiry.</p></div>
-      <ContactBlock/>
-      <div className="sec-head reveal"><div><p className="label">While you wait</p><h2>Browse the <em>plants</em></h2></div>
-        <Link to="/shop" className="ghost">Shop all →</Link></div>
-      <Rail label="Browse plants">{PLANTS.map((p,i)=><Card key={p.id} p={p} i={i} />)}</Rail>
-    </div></main>);
+      <div className="contact-grid">
+        <div className="reveal">
+          <p className="label">Contact us</p>
+          <h1 className="page-title">Enquire, <em>then order.</em></h1>
+          <p className="contact-lede">Plants are enquiry-first: tell us which forms you like and VedicGrow confirms availability, sizes and prices before anything is ordered.</p>
+          <ul className="fact-list contact-facts">
+            <li><b>Phone</b><span><a href="tel:+919817950030">+91 98179 50030</a></span></li>
+            <li><b>Email</b><span><a href="mailto:info@vedicgrow.com">info@vedicgrow.com</a></span></li>
+            <li><b>Based at</b><span>Delhi</span></li>
+            <li><b>Postal</b><span>260/30, Sainik Nagar, Bahadurgarh, Jhajjar-124507, Haryana</span></li>
+            <li><b>Hours / WhatsApp</b><span>Owner-to-confirm</span></li>
+            <li><b>Official site</b><span><a href="https://vedicgrow.com/" target="_blank" rel="noopener">vedicgrow.com ↗</a></span></li>
+          </ul>
+          <figure className="contact-photo">
+            <img src="/assets/contact-desk.webp" alt="Illustrative photograph of a bonsai and open notebook on a sunlit nursery desk" loading="lazy" decoding="async" />
+            <figcaption>Illustrative imagery</figcaption>
+          </figure>
+        </div>
+        <form className="contact-form reveal" noValidate onSubmit={e=>e.preventDefault()} aria-label="Enquiry form (prototype)">
+          <p className="label">Send an enquiry</p>
+          <h2>Write to <em>VedicGrow</em></h2>
+          <p className="prototype-note"><strong>Prototype form — nothing is sent from this page.</strong> Fill it in, then copy your enquiry or open it as an email draft in your own mail app. No data leaves your device until you choose one of those.</p>
+          {field('cf-name','Name',
+            <input id="cf-name" name="name" autoComplete="name" value={form.name}
+              aria-invalid={!!errors.name} aria-describedby={errors.name?'cf-name-error':undefined}
+              onChange={e=>set('name',e.target.value)} placeholder="Your name" />,errors.name)}
+          {field('cf-email','Email',
+            <input id="cf-email" name="email" type="email" autoComplete="email" value={form.email}
+              aria-invalid={!!errors.email} aria-describedby={errors.email?'cf-email-error':undefined}
+              onChange={e=>set('email',e.target.value)} placeholder="you@example.com" />,errors.email)}
+          {field('cf-phone','Phone',
+            <input id="cf-phone" name="phone" type="tel" autoComplete="tel" value={form.phone}
+              aria-invalid={!!errors.phone} aria-describedby={errors.phone?'cf-phone-error':undefined}
+              onChange={e=>set('phone',e.target.value)} placeholder="+91 …" />,errors.phone,true)}
+          {field('cf-type','Enquiry type',
+            <select id="cf-type" name="type" value={form.type} onChange={e=>set('type',e.target.value)}>
+              <option>Plant enquiry</option><option>Soil &amp; Care order</option>
+              <option>Bulk / B2B enquiry</option><option>Something else</option>
+            </select>,null)}
+          {field('cf-message','Message',
+            <textarea id="cf-message" name="message" rows="5" value={form.message}
+              aria-invalid={!!errors.message} aria-describedby={errors.message?'cf-message-error':undefined}
+              onChange={e=>set('message',e.target.value)}
+              placeholder="Which plants or products are you interested in?" />,errors.message)}
+          <div className="form-actions">
+            <button type="button" className="cta terra" onClick={copyEnquiry}>Copy enquiry</button>
+            <button type="button" className="ghost" onClick={mailDraft}>Open email draft</button>
+          </div>
+          {ready&&<p className="form-ok" role="status">Copied ✓ — paste it into an email to info@vedicgrow.com, or call +91 98179 50030.</p>}
+          <p className="micro">Prefer to talk? <a href="tel:+919817950030">Call +91 98179 50030</a> · <a href="mailto:info@vedicgrow.com">info@vedicgrow.com</a></p>
+        </form>
+      </div>
+    </div></main>);};
 
   const ProductPage=({id})=>{
     const p=byId[id]; const [qty,setQty]=useState(1);
@@ -466,7 +523,7 @@ export default function App(){
         </div>
       </div>
       <div className="sec-head"><div><p className="label">You may also like</p><h2>More <em>{p.catLabel.toLowerCase()}</em></h2></div></div>
-      <Rail label="Related products">{related.map((r,i)=><Card key={r.id} p={r} i={i} />)}</Rail>
+      <Rail label="Related products">{related.map((r,i)=><Card key={r.id} p={r} i={i} img={r.rail} />)}</Rail>
     </div></main>;
   };
 
