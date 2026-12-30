@@ -7,6 +7,14 @@ const PLANTS = [
   { id:'woven-lattice', type:'plant', cat:'woven', catLabel:'Woven form', name:'Woven Lattice Tree', img:'/assets/plant-woven-lattice.webp', alt:'Specimen tree with a woven lattice trunk form', price:null, rail:'/assets/crop-woven-lattice-640.webp', altImg:'/assets/crop-woven-lattice-340.webp' },
   { id:'spiral-woven', type:'plant', cat:'woven', catLabel:'Woven form', name:'Spiral Woven-Stem Plant', img:'/assets/plant-spiral-woven.webp', alt:'Spiral woven-stem plant in a pot', price:null, rail:'/assets/crop-spiral-woven-640.webp', altImg:'/assets/crop-spiral-woven-480.webp' },
   { id:'hanging-jade', type:'plant', cat:'hanging', catLabel:'Hanging', name:'Hanging Plant Basket', img:'/assets/plant-hanging-jade.webp', alt:'Mounded plant in a hanging basket', price:null, rail:'/assets/crop-hanging-jade-640.webp', altImg:'/assets/crop-hanging-jade-480.webp' },
+  { id:'sculpted-cloud-form', type:'plant', cat:'specimen', catLabel:'Specimen', name:'Sculpted Cloud Form', img:'/assets/plant-sculpted-cloud-form.webp', alt:'Illustrative photograph of a sculpted cloud-form topiary in a terracotta pot', price:null, rail:'/assets/crop-sculpted-cloud-form-640.webp', altImg:'/assets/crop-sculpted-cloud-form-480.webp', imageNote:'Illustrative image · prototype plant, species & stock owner-to-confirm' },
+  { id:'pom-pom-topiary', type:'plant', cat:'specimen', catLabel:'Specimen', name:'Pom-Pom Topiary Form', img:'/assets/plant-pom-pom-topiary.webp', alt:'Illustrative photograph of a multi-ball pom-pom topiary in a tall planter', price:null, rail:'/assets/crop-pom-pom-topiary-640.webp', altImg:'/assets/crop-pom-pom-topiary-480.webp', imageNote:'Illustrative image · prototype plant, species & stock owner-to-confirm' },
+  { id:'rooted-bonsai-tray', type:'plant', cat:'bonsai', catLabel:'Bonsai', name:'Rooted Bonsai Tray', img:'/assets/plant-rooted-bonsai-tray.webp', alt:'Illustrative photograph of a dense bonsai with exposed roots in a rectangular tray', price:null, rail:'/assets/crop-rooted-bonsai-tray-640.webp', altImg:'/assets/crop-rooted-bonsai-tray-480.webp', imageNote:'Illustrative image · prototype plant, species & stock owner-to-confirm' },
+  { id:'windswept-bonsai', type:'plant', cat:'bonsai', catLabel:'Bonsai', name:'Windswept Bonsai Form', img:'/assets/plant-windswept-bonsai.webp', alt:'Illustrative photograph of a windswept bonsai form in an oval stone bowl', price:null, rail:'/assets/crop-windswept-bonsai-640.webp', altImg:'/assets/crop-windswept-bonsai-480.webp', imageNote:'Illustrative image · prototype plant, species & stock owner-to-confirm' },
+  { id:'spiral-stem-specimen', type:'plant', cat:'woven', catLabel:'Woven form', name:'Spiral Stem Specimen', img:'/assets/plant-spiral-stem-specimen.webp', alt:'Illustrative photograph of a spiral trained-stem specimen in a stone planter', price:null, rail:'/assets/crop-spiral-stem-specimen-640.webp', altImg:'/assets/crop-spiral-stem-specimen-480.webp', imageNote:'Illustrative image · prototype plant, species & stock owner-to-confirm' },
+  { id:'braided-trunk-specimen', type:'plant', cat:'woven', catLabel:'Woven form', name:'Braided Trunk Specimen', img:'/assets/plant-braided-trunk-specimen.webp', alt:'Illustrative photograph of a braided-trunk specimen plant in a ceramic pot', price:null, rail:'/assets/crop-braided-trunk-specimen-640.webp', altImg:'/assets/crop-braided-trunk-specimen-480.webp', imageNote:'Illustrative image · prototype plant, species & stock owner-to-confirm' },
+  { id:'cascade-hanging-basket', type:'plant', cat:'hanging', catLabel:'Hanging', name:'Cascade Hanging Basket', img:'/assets/plant-cascade-hanging-basket.webp', alt:'Illustrative photograph of a cascading trailing plant in a woven hanging basket', price:null, rail:'/assets/crop-cascade-hanging-basket-640.webp', altImg:'/assets/crop-cascade-hanging-basket-480.webp', imageNote:'Illustrative image · prototype plant, species & stock owner-to-confirm' },
+  { id:'hanging-fern-basket', type:'plant', cat:'hanging', catLabel:'Hanging', name:'Hanging Fern Basket', img:'/assets/plant-hanging-fern-basket.webp', alt:'Illustrative photograph of a hanging fern basket by a window', price:null, rail:'/assets/crop-hanging-fern-basket-640.webp', altImg:'/assets/crop-hanging-fern-basket-480.webp', imageNote:'Illustrative image · prototype plant, species & stock owner-to-confirm' },
 ];
 const SOIL = [
   { id:'vermicompost', type:'soil', cat:'soil', catLabel:'Soil & Care', name:'Vermicompost Fertilizer', sub:'1 kg · as listed', price:'₹149', img:'/assets/vermicompost-1000.webp', rail:'/assets/vermicompost-560.webp', altImg:'/assets/vermicompost-560.webp', alt:'Cupped hands holding dark vermicompost' },
@@ -251,7 +259,7 @@ export default function App(){
     <section className={`module ${className}`}><div className="wrap">
       <div className="sec-head reveal"><div><p className="label">{label}</p><h2>{title}</h2><p className="micro">{note}</p></div>
         <Link to="/shop" className="ghost">Shop all →</Link></div>
-      <Rail label={label}>{items.map((p,i)=><Card key={p.id} p={p} i={i} badge={badge} img={variant==='main'?p.img:p.rail} />)}</Rail>
+      <Rail label={label}>{items.map((p,i)=><Card key={p.id} p={p} i={i} badge={badge} img={variant==='main'?p.img:variant==='best'?`/assets/best-${p.id}.webp`:variant==='feat'?`/assets/feat-${p.id}.webp`:p.rail} />)}</Rail>
     </div></section>);
 
   const AboutBlock=()=>(
@@ -306,17 +314,17 @@ export default function App(){
       <Lookbook/>
       <Module label="Bestsellers · prototype curation" title={<>Most <em>wanted</em></>}
         note="Curated placeholder selection — bestseller status owner-to-confirm."
-        items={[byId['topiary-tower'],byId['bonsai-bowl'],byId['spiral-woven'],byId['cloud-bonsai'],byId['vermicompost']]} badge="Curated" />
+        items={[byId['topiary-tower'],byId['sculpted-cloud-form'],byId['bonsai-bowl'],byId['windswept-bonsai'],byId['spiral-woven'],byId['pom-pom-topiary'],byId['vermicompost']]} badge="Curated" variant="best" />
       <section className="module arrivals"><div className="wrap">
         <div className="sec-head reveal"><div><p className="label">New arrivals · prototype</p><h2>Fresh to the <em>shop</em></h2>
           <p className="micro">Arrival dates owner-to-confirm — no launch dates claimed.</p></div>
           <Link to="/shop" className="ghost">Shop all →</Link></div>
-        <Rail label="New arrivals">{[byId['hanging-jade'],byId['cloud-bonsai'],byId['woven-lattice'],byId['spiral-woven'],byId['potting'],byId['tools']]
-          .map((p,i)=><Card key={p.id} p={p} i={i} badge="Prototype" img={p.altImg} />)}</Rail>
+        <Rail label="New arrivals">{[byId['cascade-hanging-basket'],byId['rooted-bonsai-tray'],byId['braided-trunk-specimen'],byId['hanging-fern-basket'],byId['spiral-stem-specimen'],byId['potting'],byId['tools']]
+          .map((p,i)=><Card key={p.id} p={p} i={i} badge="Prototype" img={p.type==='plant'?p.img:p.altImg} />)}</Rail>
       </div></section>
       <Module label="Shop plants" title={<>Featured <em>picks</em></>}
-        note="Client photographs · enquire for plant prices."
-        items={PLANTS} className="featured" variant="main" />
+        note="14 plants · client + illustrative prototype photographs labelled on each product · enquire for prices."
+        items={PLANTS} className="featured" variant="feat" />
       <section className="soil-teaser"><div className="wrap soil-teaser-in reveal">
         <div><p className="label">Soil &amp; Care</p><h2>Feed the <em>sculpture</em></h2>
           <p className="micro">Listed prices from vedicgrow.com — confirm before ordering.</p></div>
@@ -340,7 +348,7 @@ export default function App(){
             onClick={()=>{setFilter(c.key);navigate(`/shop?cat=${c.key}`,true);}}>{c.label}</button>))}
       </div>
       <div className="grid">
-        {shown.map((p,i)=><Card key={p.id} p={p} i={i} />)}
+        {shown.map((p,i)=><Card key={p.id} p={p} i={i} badge={p.type==='plant'&&p.imageNote?'Prototype':undefined} />)}
         {!shown.length&&<p className="empty">No products match. <button onClick={()=>{setQuery('');setFilter('all');}}>Show all</button></p>}
       </div>
     </div></main>);
@@ -538,7 +546,7 @@ export default function App(){
           <p className="label">{p.catLabel}</p><h1 className="page-title">{p.name}</h1>
           <p className="detail-price">{priceLabel(p)}{p.sub?` · ${p.sub}`:''}</p>
           <p>{p.type==='plant'
-            ? 'Client photograph, shown full-silhouette. Species, size, pot, stock and price are owner-to-confirm — add to bag and enquire.'
+            ? (p.imageNote ? 'Illustrative prototype photograph — not confirmed stock. Species, size, pot, stock and price are owner-to-confirm — add to bag and enquire.' : 'Client photograph, shown full-silhouette. Species, size, pot, stock and price are owner-to-confirm — add to bag and enquire.')
             : 'As listed on vedicgrow.com when checked. Confirm price and stock before ordering.'}</p>
           <div className="detail-actions">
             <div className="qty big"><button aria-label="Decrease quantity" onClick={()=>setQty(q=>Math.max(1,q-1))}>−</button>
